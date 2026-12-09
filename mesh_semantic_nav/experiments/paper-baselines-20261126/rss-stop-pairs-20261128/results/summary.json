@@ -1,0 +1,328 @@
+[
+  {
+    "dataset": "hssd",
+    "protocol": "capped",
+    "source": "dual",
+    "total": 1248,
+    "off_hits": 835,
+    "on_hits": 833,
+    "rescued": 0,
+    "lost": 2,
+    "direct_rescued": 0,
+    "first_action_rescued": {},
+    "terminal_rescued": {},
+    "direct_lost": 2,
+    "first_action_lost": {
+      "turn_right": 1,
+      "turn_left": 1
+    },
+    "terminal_lost": {
+      "step_limit": 1,
+      "confirmed_visible_region": 1
+    },
+    "direct_both_hit": 451,
+    "first_action_both_hit": {
+      "turn_left": 221,
+      "turn_right": 230
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 451
+    },
+    "direct_both_miss": 8,
+    "first_action_both_miss": {
+      "turn_left": 3,
+      "turn_right": 5
+    },
+    "terminal_both_miss": {
+      "confirmed_visible_region": 8
+    }
+  },
+  {
+    "dataset": "hssd",
+    "protocol": "capped",
+    "source": "habitat",
+    "total": 1248,
+    "off_hits": 755,
+    "on_hits": 669,
+    "rescued": 1,
+    "lost": 87,
+    "direct_rescued": 1,
+    "first_action_rescued": {
+      "turn_right": 1
+    },
+    "terminal_rescued": {
+      "confirmed_visible_region": 1
+    },
+    "direct_lost": 87,
+    "first_action_lost": {
+      "turn_right": 51,
+      "turn_left": 36
+    },
+    "terminal_lost": {
+      "step_limit": 87
+    },
+    "direct_both_hit": 322,
+    "first_action_both_hit": {
+      "turn_left": 159,
+      "turn_right": 163
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 315,
+      "no_remaining_goals_on_start_island": 7
+    },
+    "direct_both_miss": 37,
+    "first_action_both_miss": {
+      "turn_left": 15,
+      "turn_right": 22
+    },
+    "terminal_both_miss": {
+      "confirmed_visible_region": 28,
+      "step_limit": 9
+    }
+  },
+  {
+    "dataset": "hssd",
+    "protocol": "grid",
+    "source": "basic",
+    "total": 1248,
+    "off_hits": 838,
+    "on_hits": 1076,
+    "rescued": 252,
+    "lost": 14,
+    "direct_rescued": 252,
+    "first_action_rescued": {
+      "turn_right": 71,
+      "move_forward": 12,
+      "turn_left": 169
+    },
+    "terminal_rescued": {
+      "confirmed_visible_region": 252
+    },
+    "direct_lost": 14,
+    "first_action_lost": {
+      "turn_right": 4,
+      "turn_left": 9,
+      "move_forward": 1
+    },
+    "terminal_lost": {
+      "step_limit": 11,
+      "confirmed_visible_region": 2,
+      "no_same_floor_plan": 1
+    },
+    "direct_both_hit": 393,
+    "first_action_both_hit": {
+      "turn_right": 146,
+      "turn_left": 225,
+      "move_forward": 22
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 390,
+      "no_same_floor_plan": 3
+    },
+    "direct_both_miss": 26,
+    "first_action_both_miss": {
+      "turn_left": 19,
+      "move_forward": 2,
+      "turn_right": 5
+    },
+    "terminal_both_miss": {
+      "confirmed_visible_region": 13,
+      "no_same_floor_plan": 4,
+      "step_limit": 9
+    }
+  },
+  {
+    "dataset": "hssd",
+    "protocol": "grid",
+    "source": "visible",
+    "total": 1248,
+    "off_hits": 1074,
+    "on_hits": 1088,
+    "rescued": 34,
+    "lost": 20,
+    "direct_rescued": 34,
+    "first_action_rescued": {
+      "turn_left": 11,
+      "turn_right": 7,
+      "move_forward": 16
+    },
+    "terminal_rescued": {
+      "confirmed_visible_region": 34
+    },
+    "direct_lost": 17,
+    "first_action_lost": {
+      "turn_left": 11,
+      "move_forward": 2,
+      "turn_right": 4
+    },
+    "terminal_lost": {
+      "step_limit": 16,
+      "confirmed_visible_region": 1
+    },
+    "direct_both_hit": 466,
+    "first_action_both_hit": {
+      "turn_right": 189,
+      "turn_left": 224,
+      "move_forward": 53
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 464,
+      "no_same_floor_plan": 2
+    },
+    "direct_both_miss": 10,
+    "first_action_both_miss": {
+      "turn_right": 6,
+      "move_forward": 2,
+      "turn_left": 2
+    },
+    "terminal_both_miss": {
+      "confirmed_visible_region": 8,
+      "no_same_floor_plan": 2
+    }
+  },
+  {
+    "dataset": "hssd",
+    "protocol": "holdout_grid",
+    "source": "basic",
+    "total": 22,
+    "off_hits": 14,
+    "on_hits": 21,
+    "rescued": 7,
+    "lost": 0,
+    "direct_rescued": 7,
+    "first_action_rescued": {
+      "turn_right": 6,
+      "turn_left": 1
+    },
+    "terminal_rescued": {
+      "confirmed_visible_region": 7
+    },
+    "direct_lost": 0,
+    "first_action_lost": {},
+    "terminal_lost": {},
+    "direct_both_hit": 5,
+    "first_action_both_hit": {
+      "turn_left": 5
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 5
+    },
+    "direct_both_miss": 1,
+    "first_action_both_miss": {
+      "turn_left": 1
+    },
+    "terminal_both_miss": {
+      "step_limit": 1
+    }
+  },
+  {
+    "dataset": "hssd",
+    "protocol": "holdout_grid",
+    "source": "visible",
+    "total": 22,
+    "off_hits": 22,
+    "on_hits": 22,
+    "rescued": 0,
+    "lost": 0,
+    "direct_rescued": 0,
+    "first_action_rescued": {},
+    "terminal_rescued": {},
+    "direct_lost": 0,
+    "first_action_lost": {},
+    "terminal_lost": {},
+    "direct_both_hit": 9,
+    "first_action_both_hit": {
+      "turn_left": 7,
+      "move_forward": 1,
+      "turn_right": 1
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 9
+    },
+    "direct_both_miss": 0,
+    "first_action_both_miss": {},
+    "terminal_both_miss": {}
+  },
+  {
+    "dataset": "mp3d",
+    "protocol": "capped",
+    "source": "dual",
+    "total": 2195,
+    "off_hits": 1268,
+    "on_hits": 1264,
+    "rescued": 0,
+    "lost": 4,
+    "direct_rescued": 0,
+    "first_action_rescued": {},
+    "terminal_rescued": {},
+    "direct_lost": 4,
+    "first_action_lost": {
+      "turn_right": 1,
+      "turn_left": 3
+    },
+    "terminal_lost": {
+      "step_limit": 4
+    },
+    "direct_both_hit": 666,
+    "first_action_both_hit": {
+      "turn_left": 372,
+      "turn_right": 294
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 666
+    },
+    "direct_both_miss": 92,
+    "first_action_both_miss": {
+      "turn_left": 30,
+      "turn_right": 62
+    },
+    "terminal_both_miss": {
+      "confirmed_visible_region": 92
+    }
+  },
+  {
+    "dataset": "mp3d",
+    "protocol": "capped",
+    "source": "habitat",
+    "total": 2195,
+    "off_hits": 1224,
+    "on_hits": 1081,
+    "rescued": 7,
+    "lost": 150,
+    "direct_rescued": 7,
+    "first_action_rescued": {
+      "turn_right": 4,
+      "turn_left": 3
+    },
+    "terminal_rescued": {
+      "confirmed_visible_region": 7
+    },
+    "direct_lost": 150,
+    "first_action_lost": {
+      "turn_left": 84,
+      "turn_right": 62,
+      "move_forward": 4
+    },
+    "terminal_lost": {
+      "step_limit": 150
+    },
+    "direct_both_hit": 535,
+    "first_action_both_hit": {
+      "turn_right": 287,
+      "turn_left": 248
+    },
+    "terminal_both_hit": {
+      "confirmed_visible_region": 532,
+      "no_remaining_goals_on_start_island": 3
+    },
+    "direct_both_miss": 173,
+    "first_action_both_miss": {
+      "turn_right": 73,
+      "turn_left": 100
+    },
+    "terminal_both_miss": {
+      "step_limit": 130,
+      "confirmed_visible_region": 43
+    }
+  }
+]

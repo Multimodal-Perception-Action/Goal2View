@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mesh-semantic-nav"
+version = "0.1.0"
+description = "Known-mesh semantic goal regions and physics-backed navigation"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10", "shapely>=2.0", "PyYAML>=6", "requests>=2.31", "psutil>=5.9"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "matplotlib>=3.8"]
+geometry = ["open3d==0.19.0"]
+rgbd = ["opencv-python-headless>=4.11,<6"]
+
+[project.scripts]
+meshnav = "mesh_semantic_nav.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

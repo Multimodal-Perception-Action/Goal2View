@@ -1,0 +1,11 @@
+{
+  "scene": "106879080_174887211",
+  "query": "chair",
+  "frozen_after": "first-scene post-hoc retrieval, before second-scene native mapping",
+  "operator": "author InstanceLocalizer.localize_AonB(chair,None)",
+  "threshold_iou": 0.25,
+  "pass": "initial and unchanged >= .25; removed < .25 relative to the previous chair support",
+  "frame_manifest_sha256": "a70d6f1023fe9b1a664c587ddca756e2cb4eda1aa9a36cfd15371918c0804b3e",
+  "limitation": "Removal test checks the old location, not universal absence of chairs.",
+  "frozen_unix": 1795663378.467702
+}

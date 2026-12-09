@@ -1,0 +1,155 @@
+{
+  "initial_image_predictions": [
+    {
+      "available_chair_prompt": false,
+      "best": [
+        {
+          "label": "green container",
+          "iou": 0.9266696750902527
+        },
+        {
+          "label": "long table",
+          "iou": 0.01014388489208633
+        },
+        {
+          "label": "long table",
+          "iou": 0.0038717670744927986
+        }
+      ]
+    },
+    {
+      "available_chair_prompt": false,
+      "best": [
+        {
+          "label": "green container",
+          "iou": 0.9030745179781136
+        },
+        {
+          "label": "green container",
+          "iou": 0.0138222671042666
+        },
+        {
+          "label": "stair",
+          "iou": 0.005318150534943378
+        }
+      ]
+    },
+    {
+      "available_chair_prompt": false,
+      "best": [
+        {
+          "label": "green container",
+          "iou": 0.7873834931784411
+        },
+        {
+          "label": "green container",
+          "iou": 0.01597444089456869
+        },
+        {
+          "label": "long table",
+          "iou": 0.0015672445881085317
+        }
+      ]
+    },
+    {
+      "available_chair_prompt": false,
+      "best": [
+        {
+          "label": "green container",
+          "iou": 0.701489064681247
+        },
+        {
+          "label": "green toy",
+          "iou": 0.01431585292344786
+        },
+        {
+          "label": "long table",
+          "iou": 0.00026171159382360636
+        }
+      ]
+    },
+    {
+      "available_chair_prompt": true,
+      "best": [
+        {
+          "label": "chair",
+          "iou": 0.9518699532511687
+        },
+        {
+          "label": "green toy",
+          "iou": 0.015003786444528587
+        },
+        {
+          "label": "furniture",
+          "iou": 0.002467274347200329
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "unrestricted_best_overlap": {
+      "majority": [
+        [
+          "green container",
+          1
+        ]
+      ],
+      "iou": 0.7792361008700781,
+      "native_query_cosine": 0.25251394510269165
+    },
+    "native_clip_query_winner": {
+      "majority": [
+        [
+          "green container",
+          1
+        ]
+      ],
+      "iou": 0.7792361008700781,
+      "native_query_cosine": 0.25251394510269165
+    }
+  },
+  "unchanged": {
+    "unrestricted_best_overlap": {
+      "majority": [
+        [
+          "green container",
+          1
+        ]
+      ],
+      "iou": 0.7069654581787039,
+      "native_query_cosine": 0.25573042035102844
+    },
+    "native_clip_query_winner": {
+      "majority": [
+        [
+          "green container",
+          1
+        ]
+      ],
+      "iou": 0.7069654581787039,
+      "native_query_cosine": 0.25573042035102844
+    }
+  },
+  "removed": {
+    "unrestricted_best_overlap": {
+      "majority": [
+        [
+          "green container",
+          1
+        ]
+      ],
+      "iou": 0.002686410693225003,
+      "native_query_cosine": 0.23020386695861816
+    },
+    "native_clip_query_winner": {
+      "majority": [
+        [
+          "stair",
+          1
+        ]
+      ],
+      "iou": 0.0,
+      "native_query_cosine": 0.2455645650625229
+    }
+  }
+}

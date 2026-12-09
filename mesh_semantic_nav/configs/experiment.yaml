@@ -1,0 +1,62 @@
+schema: 1
+project: mesh_semantic_nav
+source_scene:
+  path: /storage/shared/linzhaorui-stage1/1/constructor/scene/final/scene.blend
+  sha256: 41735b83907613cc34713100ce15536d6f83dc8f2d0cbb5646df257dbfc4e22c
+  frame: 220
+  read_only: true
+environment:
+  python: '3.11'
+  isaac_sim: '5.1.0'
+  isaac_lab: '2.3.1'
+  isaac_lab_commit: 5c2ec81cb17532d32f7922dd7fcaae40d123b71a
+  num_envs: 1
+  max_gpus: 1
+  nav_hz: 10
+  wheel_physics_hz: 120
+  go2_physics: official_task_config
+  existing_experiments: preserve
+robots:
+  wheel: official_jetbot_collision_model
+  legged: official_go2_rough_pretrained
+  profile_dimensions: measured_from_loaded_colliders
+  training: false
+  unsupported_connections: reject
+  root_pose_writes: reset_only
+map:
+  units: metres
+  up: Z
+  masks: row_y_col_x
+  resolution: 0.05
+  static_collision: exact_concave_triangles
+  unknown: blocked
+  source_static_deletion: forbidden
+methods:
+  - bbox_region_full_update
+  - mesh_on_demand_full_update
+  - mesh_index_dependency_update
+  shared_geometry_cache: true
+  shared_goal_reselection: true
+  planner: fixed_goal_dstar_lite
+  goal_switch: rebuild_and_time
+  reference_planner: astar
+localization:
+  conditions: [oracle, odometry, scan_match]
+  seed: 20261112
+  go2_low_level_privileged_state: explicitly_report
+language:
+  model: gpt-5-2025-08-07
+  max_total_usd: 5.0
+  shared_ledger: api/budget.sqlite
+  max_agent_rounds: 3
+  max_agent_tools: 8
+compression:
+  budgets: [1.0, 0.5, 0.25, 0.125]
+  strategies: [geometry, route, route_detour]
+  count: complete_serialized_policy_map
+  full_map_access: forbidden
+validation:
+  scope: module_tests_and_small_physical_loops
+  full_cross_scene_batch: opt_in
+  future_event_access: scorer_only
+  impossible_tasks: separate_denominator

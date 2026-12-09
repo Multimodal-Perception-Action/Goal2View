@@ -1,0 +1,29 @@
+{
+  "provenance": "Source asset names plus existing scene1 audit; orientations remain unknown until explicitly verified",
+  "merge": {
+    "guest_chair_1_cushion": "guest_chair_1",
+    "guest_chair_2_cushion": "guest_chair_2",
+    "guest_chair_3_cushion": "guest_chair_3",
+    "host_chair_cushion": "host_chair",
+    "orchid_foliage": "orchid_planter",
+    "auxiliary_drawer_0.403": "tea_auxiliary_stand",
+    "auxiliary_drawer_0.558": "tea_auxiliary_stand",
+    "cabinet_lower_door_0": "display_cabinet",
+    "cabinet_lower_door_1": "display_cabinet"
+  },
+  "entities": {
+    "tea_table": {"label":"茶桌","aliases":["茶桌","table","tea table"],"source":"source_asset_id_and_visual_audit"},
+    "guest_chair_1": {"label":"客椅1","aliases":["第一把客椅","guest chair 1","椅子"],"source":"source_asset_id"},
+    "guest_chair_2": {"label":"客椅2","aliases":["第二把客椅","guest chair 2","椅子"],"source":"source_asset_id"},
+    "guest_chair_3": {"label":"客椅3","aliases":["第三把客椅","guest chair 3","椅子"],"source":"source_asset_id"},
+    "host_chair": {"label":"主人椅","aliases":["主人椅","host chair","椅子"],"source":"source_asset_id"},
+    "display_cabinet": {"label":"展示柜","aliases":["展示柜","柜子","cabinet"],"source":"source_asset_id_and_visual_audit"},
+    "tea_auxiliary_stand": {"label":"辅助茶柜","aliases":["辅助茶柜","auxiliary stand"],"source":"source_asset_id"},
+    "waste_bin": {"label":"垃圾桶","aliases":["垃圾桶","bin"],"source":"source_asset_id"},
+    "water_container": {"label":"水桶","aliases":["水桶","water container"],"source":"source_asset_id"},
+    "door_leaf": {"label":"关闭的门","aliases":["门","door"],"source":"source_asset_id"},
+    "window_frame": {"label":"窗框","aliases":["窗框","window"],"source":"source_asset_id"}
+  },
+  "floors": [{"id":"0","z":0.01,"entity_ids":["room_floor"]}],
+  "connections": []
+}

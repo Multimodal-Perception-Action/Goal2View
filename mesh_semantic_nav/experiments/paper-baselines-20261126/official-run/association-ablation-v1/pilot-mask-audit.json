@@ -1,0 +1,122 @@
+[
+  {
+    "key": "102816036/3",
+    "category": "couch",
+    "raw_semantic_cells": 23275,
+    "legal_cells": 8163,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 247775,
+    "occupied_link_slots": 8163,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "102816036/9",
+    "category": "chair",
+    "raw_semantic_cells": 25744,
+    "legal_cells": 6874,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 247775,
+    "occupied_link_slots": 6874,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "102816036/13",
+    "category": "tv",
+    "raw_semantic_cells": 11549,
+    "legal_cells": 1317,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 247775,
+    "occupied_link_slots": 1317,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "102816036/18",
+    "category": "potted_plant",
+    "raw_semantic_cells": 4315,
+    "legal_cells": 1363,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 247775,
+    "occupied_link_slots": 1363,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "102816036/24",
+    "category": "bed",
+    "raw_semantic_cells": 16147,
+    "legal_cells": 4940,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 247775,
+    "occupied_link_slots": 4940,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "102816036/25",
+    "category": "toilet",
+    "raw_semantic_cells": 6907,
+    "legal_cells": 1423,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 247775,
+    "occupied_link_slots": 1423,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "106879080_174887211/0",
+    "category": "potted_plant",
+    "raw_semantic_cells": 18067,
+    "legal_cells": 4772,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 98512,
+    "occupied_link_slots": 4772,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "106879080_174887211/9",
+    "category": "couch",
+    "raw_semantic_cells": 11976,
+    "legal_cells": 4752,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 98512,
+    "occupied_link_slots": 4752,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "106879080_174887211/11",
+    "category": "tv",
+    "raw_semantic_cells": 4094,
+    "legal_cells": 1179,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 98512,
+    "occupied_link_slots": 1179,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "106879080_174887211/19",
+    "category": "chair",
+    "raw_semantic_cells": 17304,
+    "legal_cells": 5560,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 98512,
+    "occupied_link_slots": 5560,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "106879080_174887211/24",
+    "category": "bed",
+    "raw_semantic_cells": 7895,
+    "legal_cells": 2961,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 98512,
+    "occupied_link_slots": 2961,
+    "unlinked_owner_slots": 0
+  },
+  {
+    "key": "106879080_174887211/28",
+    "category": "toilet",
+    "raw_semantic_cells": 3765,
+    "legal_cells": 1341,
+    "changed_legal_cells": 0,
+    "cell_instance_link_slots": 98512,
+    "occupied_link_slots": 1341,
+    "unlinked_owner_slots": 0
+  }
+]

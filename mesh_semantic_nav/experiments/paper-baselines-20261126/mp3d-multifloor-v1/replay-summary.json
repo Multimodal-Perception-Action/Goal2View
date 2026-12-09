@@ -1,0 +1,168 @@
+{
+  "all": {
+    "n": 507,
+    "baseline": 0,
+    "hits": 461,
+    "sr": 0.9092702169625246,
+    "spl": 0.7716152752469202,
+    "old_spl": 0.0,
+    "gained": 461,
+    "lost": 0
+  },
+  "groups": {
+    "height": {
+      "n": 227,
+      "baseline": 0,
+      "hits": 210,
+      "sr": 0.9251101321585903,
+      "spl": 0.8015165529589543,
+      "old_spl": 0.0,
+      "gained": 210,
+      "lost": 0
+    },
+    "other": {
+      "n": 280,
+      "baseline": 0,
+      "hits": 251,
+      "sr": 0.8964285714285715,
+      "spl": 0.747373882244664,
+      "old_spl": 0.0,
+      "gained": 251,
+      "lost": 0
+    }
+  },
+  "diagnosis": {
+    "all_instances_outside_height": {
+      "n": 227,
+      "baseline": 0,
+      "hits": 210,
+      "sr": 0.9251101321585903,
+      "spl": 0.8015165529589543,
+      "old_spl": 0.0,
+      "gained": 210,
+      "lost": 0
+    },
+    "no_connected_visible_cell": {
+      "n": 36,
+      "baseline": 0,
+      "hits": 27,
+      "sr": 0.75,
+      "spl": 0.5661157951918485,
+      "old_spl": 0.0,
+      "gained": 27,
+      "lost": 0
+    },
+    "near_cells_disconnected_in_slice": {
+      "n": 109,
+      "baseline": 0,
+      "hits": 103,
+      "sr": 0.944954128440367,
+      "spl": 0.7687105059287761,
+      "old_spl": 0.0,
+      "gained": 103,
+      "lost": 0
+    },
+    "no_standable_near_object": {
+      "n": 135,
+      "baseline": 0,
+      "hits": 121,
+      "sr": 0.8962962962962963,
+      "spl": 0.7784820241137983,
+      "old_spl": 0.0,
+      "gained": 121,
+      "lost": 0
+    }
+  },
+  "scenes": {
+    "2azQ1b91cZZ": {
+      "n": 10,
+      "baseline": 0,
+      "hits": 10,
+      "sr": 1,
+      "spl": 0.8587704680555647,
+      "old_spl": 0.0,
+      "gained": 10,
+      "lost": 0
+    },
+    "8194nk5LbLH": {
+      "n": 136,
+      "baseline": 0,
+      "hits": 127,
+      "sr": 0.9338235294117647,
+      "spl": 0.8253367337155508,
+      "old_spl": 0.0,
+      "gained": 127,
+      "lost": 0
+    },
+    "EU6Fwq7SyZv": {
+      "n": 74,
+      "baseline": 0,
+      "hits": 70,
+      "sr": 0.9459459459459459,
+      "spl": 0.7369981058716233,
+      "old_spl": 0.0,
+      "gained": 70,
+      "lost": 0
+    },
+    "QUCTc6BB5sX": {
+      "n": 2,
+      "baseline": 0,
+      "hits": 1,
+      "sr": 0.5,
+      "spl": 0.357920447583977,
+      "old_spl": 0.0,
+      "gained": 1,
+      "lost": 0
+    },
+    "TbHJrupSAjP": {
+      "n": 37,
+      "baseline": 0,
+      "hits": 35,
+      "sr": 0.9459459459459459,
+      "spl": 0.78415346005978,
+      "old_spl": 0.0,
+      "gained": 35,
+      "lost": 0
+    },
+    "X7HyMhZNoso": {
+      "n": 137,
+      "baseline": 0,
+      "hits": 127,
+      "sr": 0.927007299270073,
+      "spl": 0.8032627406133208,
+      "old_spl": 0.0,
+      "gained": 127,
+      "lost": 0
+    },
+    "Z6MFQCViBuw": {
+      "n": 1,
+      "baseline": 0,
+      "hits": 1,
+      "sr": 1,
+      "spl": 0.9001286343022928,
+      "old_spl": 0.0,
+      "gained": 1,
+      "lost": 0
+    },
+    "oLBMNvg9in8": {
+      "n": 30,
+      "baseline": 0,
+      "hits": 16,
+      "sr": 0.5333333333333333,
+      "spl": 0.3931808992854969,
+      "old_spl": 0.0,
+      "gained": 16,
+      "lost": 0
+    },
+    "x8F5xyUWy9e": {
+      "n": 80,
+      "baseline": 0,
+      "hits": 74,
+      "sr": 0.925,
+      "spl": 0.7920689281943237,
+      "old_spl": 0.0,
+      "gained": 74,
+      "lost": 0
+    }
+  }
+}

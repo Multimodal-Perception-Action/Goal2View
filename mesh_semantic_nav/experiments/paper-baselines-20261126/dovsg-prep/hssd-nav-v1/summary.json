@@ -1,0 +1,22 @@
+{
+  "method": "DovSG native objects + shared planning and Habitat scoring",
+  "scenes": {
+    "102816036": {
+      "total": 6,
+      "finite": 6,
+      "hits": 0,
+      "moved": 0,
+      "spl_sum": 0.0
+    },
+    "106879080_174887211": {
+      "total": 6,
+      "finite": 6,
+      "hits": 0,
+      "moved": 0,
+      "spl_sum": 0.0
+    }
+  },
+  "episodes": 12,
+  "sr": 0.0,
+  "spl": 0.0
+}

@@ -1,0 +1,32 @@
+{
+  "hssd": {
+    "freeze_sha256": "66d100463470ffb34ad2aed0703a1e9302ec7053f1c8980651147b84765dcdd3",
+    "episodes": 12,
+    "spl_n": 12,
+    "old_hits": 12,
+    "map_hits": 12,
+    "old_spl": 0.6011474274627401,
+    "map_spl": 0.6629475719661039,
+    "both": 12,
+    "lost": [],
+    "gained": [],
+    "common_success_length_old": 8.557903000469713,
+    "common_success_length_new": 8.52134984865452
+  },
+  "mp3d": {
+    "freeze_sha256": "144164bf77271fd1b4feb7c71b77c362b0b7866f74d47148901ffb1e0f584159",
+    "episodes": 12,
+    "spl_n": 12,
+    "old_hits": 9,
+    "map_hits": 8,
+    "old_spl": 0.6106620149988514,
+    "map_spl": 0.5265501896924187,
+    "both": 8,
+    "lost": [
+      "2azQ1b91cZZ/151"
+    ],
+    "gained": [],
+    "common_success_length_old": 10.055558707154093,
+    "common_success_length_new": 10.463993160143877
+  }
+}

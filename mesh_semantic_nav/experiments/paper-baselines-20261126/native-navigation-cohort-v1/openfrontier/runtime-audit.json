@@ -1,0 +1,58 @@
+{
+  "python": "3.9.23",
+  "packages": {
+    "open3d": {
+      "success": true,
+      "version": "0.18.0"
+    },
+    "pywavemap": {
+      "success": true,
+      "version": ""
+    },
+    "habitat": {
+      "success": true,
+      "version": "0.2.5"
+    },
+    "torch": {
+      "success": true,
+      "version": "2.5.0+cu124"
+    },
+    "sklearn": {
+      "success": true,
+      "version": "1.6.1"
+    },
+    "google.genai": {
+      "success": true,
+      "version": "1.47.0"
+    },
+    "hdbscan": {
+      "success": true,
+      "version": ""
+    },
+    "albumentations": {
+      "success": true,
+      "version": "2.0.6"
+    },
+    "segmentation_models_pytorch": {
+      "success": true,
+      "version": "0.3.3"
+    },
+    "nav.pointnav_agent": {
+      "success": true,
+      "version": ""
+    }
+  },
+  "upstream_pax": {
+    "comment": "a3f8b83da6135a88247651534061df2ea05850f6"
+  },
+  "weights": {
+    "pointnav_weights.pth": {
+      "bytes": 33978797,
+      "sha256": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2"
+    },
+    "rgbd_11cls.pth": {
+      "bytes": 98323611,
+      "sha256": "5b28d0ed3a921fe0899a7b1d1c86dd25e17faa628270737fd163a31451508aa6"
+    }
+  }
+}

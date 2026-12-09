@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "records": 6886,
+  "protocol_sha256": "1d05ccd7777ce26239e87a434fb9f65a0c3f55aa9a56cbf5db813c596cc7ae6e",
+  "handoff_arithmetic": "Simulator float32; see handoff-precision-audit.json for the five float64 reconstruction boundary differences.",
+  "handoffs": {
+    "ovsegdt_gt_mask/hssd/48_step_stall": 663,
+    "ovsegdt_gt_mask/hssd/native_stop": 542,
+    "ovsegdt_gt_mask/hssd/none": 43,
+    "ovsegdt_gt_mask/mp3d/48_step_stall": 799,
+    "ovsegdt_gt_mask/mp3d/native_stop": 1174,
+    "ovsegdt_gt_mask/mp3d/none": 222,
+    "threediff_mesh_stop/hssd/48_step_stall": 800,
+    "threediff_mesh_stop/hssd/native_stop": 446,
+    "threediff_mesh_stop/hssd/none": 2,
+    "threediff_mesh_stop/mp3d/48_step_stall": 1449,
+    "threediff_mesh_stop/mp3d/native_stop": 724,
+    "threediff_mesh_stop/mp3d/none": 22
+  },
+  "summaries": [
+    {
+      "dataset": "hssd",
+      "method": "ovsegdt_gt_mask",
+      "episodes": 1248,
+      "hits": 1112,
+      "sr": 89.1025641025641,
+      "spl_n": 1217,
+      "spl": 0.42568372089874273,
+      "independent_sr": 58.493589743589745,
+      "independent_spl": 0.2772559979968967
+    },
+    {
+      "dataset": "hssd",
+      "method": "threediff_mesh_stop",
+      "episodes": 1248,
+      "hits": 1153,
+      "sr": 92.38782051282051,
+      "spl_n": 1217,
+      "spl": 0.37002081978458984,
+      "independent_sr": 11.378205128205128,
+      "independent_spl": 0.0348193715147375
+    },
+    {
+      "dataset": "mp3d",
+      "method": "ovsegdt_gt_mask",
+      "episodes": 2195,
+      "hits": 1739,
+      "sr": 79.22551252847381,
+      "spl_n": 2195,
+      "spl": 0.38571516543702034,
+      "independent_sr": 55.8997722095672,
+      "independent_spl": 0.2682982387731737
+    },
+    {
+      "dataset": "mp3d",
+      "method": "threediff_mesh_stop",
+      "episodes": 2195,
+      "hits": 1894,
+      "sr": 86.2870159453303,
+      "spl_n": 2195,
+      "spl": 0.3800231273095408,
+      "independent_sr": 6.924829157175398,
+      "independent_spl": 0.021080896203069518
+    }
+  ],
+  "bootstrap": {
+    "unit": "building",
+    "draws": 10000,
+    "seed": 20261202
+  },
+  "interpretation": "Learned-policy execution-prefix handoff, distinct from the six geometric methods that retain their stance score or routing backend. Both changes share the DualStance pool/controller but have different integration interfaces."
+}

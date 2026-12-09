@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "neither": 369,
+    "both": 808,
+    "hov_only": 41,
+    "dual_only": 30
+  },
+  "valid_spl": 1217,
+  "num_scenes": 42,
+  "groups": {
+    "neither": {
+      "dual_sum_spl": 0.0,
+      "dual_mean_spl": 0.0,
+      "hov_sum_spl": 0.0,
+      "hov_mean_spl": 0.0,
+      "contribution_dual_minus_hov": 0.0
+    },
+    "both": {
+      "dual_sum_spl": 642.2771297889414,
+      "dual_mean_spl": 0.7948974378576008,
+      "hov_sum_spl": 597.8802799963551,
+      "hov_mean_spl": 0.7399508415796476,
+      "contribution_dual_minus_hov": 0.03648056679752366
+    },
+    "hov_only": {
+      "dual_sum_spl": 0.0,
+      "dual_mean_spl": 0.0,
+      "hov_sum_spl": 29.71232462644036,
+      "hov_mean_spl": 0.7246908445473258,
+      "contribution_dual_minus_hov": -0.024414399857387314
+    },
+    "dual_only": {
+      "dual_sum_spl": 21.274356817500532,
+      "dual_mean_spl": 0.7091452272500177,
+      "hov_sum_spl": 0.0,
+      "hov_mean_spl": 0.0,
+      "contribution_dual_minus_hov": 0.017480983416187784
+    }
+  },
+  "dual_spl": 0.5452354039494182,
+  "dual_common_length": {
+    "total": 5487.9052151646465,
+    "mean": 6.791961899956246,
+    "median": 5.225303277373314
+  },
+  "hov_spl": 0.5156882535930942,
+  "hov_common_length": {
+    "total": 5994.888542526402,
+    "mean": 7.419416513027724,
+    "median": 5.628983378410339
+  },
+  "comparison_1cm": {
+    "dual_shorter": 529,
+    "hov_shorter": 93,
+    "tie": 186,
+    "median_hov_minus_dual": 0.2717353478074074
+  },
+  "only_stop_reasons": {
+    "dual_only": {
+      "at_standable_semantic_region": 12,
+      "no_same_floor_plan": 15,
+      "null": 2,
+      "no_valid_forward_motion": 1
+    },
+    "hov_only": {
+      "at_standable_semantic_region": 34,
+      "no_same_floor_plan": 7
+    }
+  }
+}

@@ -1,0 +1,7 @@
+dataset,scene,first,second,n,both,first_only,second_only,neither,net_second
+hssd,ALL,detour,hov,12,12,0,0,0,0
+hssd,102816036,detour,hov,6,6,0,0,0,0
+hssd,106879080_174887211,detour,hov,6,6,0,0,0,0
+mp3d,ALL,detour,hov,12,8,1,0,3,-1
+mp3d,2azQ1b91cZZ,detour,hov,6,4,1,0,1,-1
+mp3d,QUCTc6BB5sX,detour,hov,6,4,0,0,2,0

@@ -1,0 +1,7 @@
+dataset,external,both,external_only,dual_only,neither
+hssd,ok_robot,214,638,65,331
+hssd,bim_view,83,212,196,757
+hssd,mapg_near,241,692,38,277
+mp3d,ok_robot,351,1194,109,541
+mp3d,bim_view,216,506,244,1229
+mp3d,mapg_near,400,1304,60,431

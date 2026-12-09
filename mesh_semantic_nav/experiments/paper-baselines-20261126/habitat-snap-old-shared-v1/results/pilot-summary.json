@@ -1,0 +1,22 @@
+[
+  {
+    "dataset": "hssd",
+    "n": 12,
+    "hits": 12,
+    "sr": 1,
+    "spl": 0.623868664937772,
+    "spl_n": 12,
+    "new_gains": 0,
+    "new_losses": 0
+  },
+  {
+    "dataset": "mp3d",
+    "n": 12,
+    "hits": 9,
+    "sr": 0.75,
+    "spl": 0.5867853226298007,
+    "spl_n": 12,
+    "new_gains": 1,
+    "new_losses": 0
+  }
+]

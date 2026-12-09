@@ -1,0 +1,137 @@
+{
+  "scope": "post-hoc instance-category coverage; no feedback to mapping or scoring",
+  "scenes": {
+    "102816036": {
+      "frozen_categories": {
+        "bed": {
+          "source_instances": 5,
+          "with_visual_feature": 0,
+          "clio_outputs_classified_as": 0
+        },
+        "chair": {
+          "source_instances": 18,
+          "with_visual_feature": 2,
+          "clio_outputs_classified_as": 0
+        },
+        "couch": {
+          "source_instances": 11,
+          "with_visual_feature": 3,
+          "clio_outputs_classified_as": 0
+        },
+        "potted_plant": {
+          "source_instances": 4,
+          "with_visual_feature": 1,
+          "clio_outputs_classified_as": 0
+        },
+        "toilet": {
+          "source_instances": 5,
+          "with_visual_feature": 0,
+          "clio_outputs_classified_as": 0
+        },
+        "tv": {
+          "source_instances": 8,
+          "with_visual_feature": 1,
+          "clio_outputs_classified_as": 0
+        }
+      },
+      "all_observed": 42,
+      "observed_from_target_categories": 7,
+      "output_source_membership": []
+    },
+    "106879080_174887211": {
+      "frozen_categories": {
+        "bed": {
+          "source_instances": 3,
+          "with_visual_feature": 1,
+          "clio_outputs_classified_as": 0
+        },
+        "chair": {
+          "source_instances": 16,
+          "with_visual_feature": 7,
+          "clio_outputs_classified_as": 3
+        },
+        "couch": {
+          "source_instances": 6,
+          "with_visual_feature": 1,
+          "clio_outputs_classified_as": 0
+        },
+        "potted_plant": {
+          "source_instances": 25,
+          "with_visual_feature": 11,
+          "clio_outputs_classified_as": 5
+        },
+        "toilet": {
+          "source_instances": 3,
+          "with_visual_feature": 1,
+          "clio_outputs_classified_as": 0
+        },
+        "tv": {
+          "source_instances": 3,
+          "with_visual_feature": 0,
+          "clio_outputs_classified_as": 0
+        }
+      },
+      "all_observed": 67,
+      "observed_from_target_categories": 21,
+      "output_source_membership": [
+        {
+          "prediction": "potted_plant",
+          "score": 0.32409992814064026,
+          "member_source_categories": [
+            "bed",
+            "potted_plant"
+          ]
+        },
+        {
+          "prediction": "potted_plant",
+          "score": 0.32276204228401184,
+          "member_source_categories": [
+            "potted_plant"
+          ]
+        },
+        {
+          "prediction": "chair",
+          "score": 0.2684142291545868,
+          "member_source_categories": [
+            "chair"
+          ]
+        },
+        {
+          "prediction": "chair",
+          "score": 0.2949970066547394,
+          "member_source_categories": [
+            "chair"
+          ]
+        },
+        {
+          "prediction": "potted_plant",
+          "score": 0.35033100843429565,
+          "member_source_categories": [
+            "potted_plant"
+          ]
+        },
+        {
+          "prediction": "potted_plant",
+          "score": 0.3484436273574829,
+          "member_source_categories": [
+            "potted_plant"
+          ]
+        },
+        {
+          "prediction": "chair",
+          "score": 0.26291996240615845,
+          "member_source_categories": [
+            "chair"
+          ]
+        },
+        {
+          "prediction": "potted_plant",
+          "score": 0.3414095342159271,
+          "member_source_categories": [
+            "potted_plant"
+          ]
+        }
+      ]
+    }
+  }
+}

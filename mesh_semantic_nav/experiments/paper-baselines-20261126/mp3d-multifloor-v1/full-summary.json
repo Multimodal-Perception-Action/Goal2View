@@ -1,0 +1,198 @@
+{
+  "all": {
+    "n": 2195,
+    "baseline": 1431,
+    "hits": 1901,
+    "sr": 0.8660592255125285,
+    "spl": 0.6831769914863117,
+    "old_spl": 0.5011862971985426,
+    "gained": 517,
+    "lost": 47
+  },
+  "groups": {
+    "height": {
+      "n": 227,
+      "baseline": 0,
+      "hits": 210,
+      "sr": 0.9251101321585903,
+      "spl": 0.8015165529589543,
+      "old_spl": 0.0,
+      "gained": 210,
+      "lost": 0
+    },
+    "other": {
+      "n": 280,
+      "baseline": 0,
+      "hits": 251,
+      "sr": 0.8964285714285715,
+      "spl": 0.747373882244664,
+      "old_spl": 0.0,
+      "gained": 251,
+      "lost": 0
+    },
+    "remaining": {
+      "n": 1688,
+      "baseline": 1431,
+      "hits": 1440,
+      "sr": 0.8530805687203792,
+      "spl": 0.6566140709492096,
+      "old_spl": 0.6517203331462091,
+      "gained": 56,
+      "lost": 47
+    }
+  },
+  "diagnosis": {
+    "all_instances_outside_height": {
+      "n": 227,
+      "baseline": 0,
+      "hits": 210,
+      "sr": 0.9251101321585903,
+      "spl": 0.8015165529589543,
+      "old_spl": 0.0,
+      "gained": 210,
+      "lost": 0
+    },
+    "no_connected_visible_cell": {
+      "n": 36,
+      "baseline": 0,
+      "hits": 27,
+      "sr": 0.75,
+      "spl": 0.5661157951918485,
+      "old_spl": 0.0,
+      "gained": 27,
+      "lost": 0
+    },
+    "no_standable_near_object": {
+      "n": 135,
+      "baseline": 0,
+      "hits": 121,
+      "sr": 0.8962962962962963,
+      "spl": 0.7784820241137983,
+      "old_spl": 0.0,
+      "gained": 121,
+      "lost": 0
+    },
+    "near_cells_disconnected_in_slice": {
+      "n": 109,
+      "baseline": 0,
+      "hits": 103,
+      "sr": 0.944954128440367,
+      "spl": 0.7687105059287761,
+      "old_spl": 0.0,
+      "gained": 103,
+      "lost": 0
+    }
+  },
+  "scenes": {
+    "2azQ1b91cZZ": {
+      "n": 200,
+      "baseline": 161,
+      "hits": 175,
+      "sr": 0.875,
+      "spl": 0.7057039997516407,
+      "old_spl": 0.650643573381158,
+      "gained": 19,
+      "lost": 5
+    },
+    "8194nk5LbLH": {
+      "n": 201,
+      "baseline": 51,
+      "hits": 174,
+      "sr": 0.8656716417910447,
+      "spl": 0.7368176715877779,
+      "old_spl": 0.18272085773712485,
+      "gained": 127,
+      "lost": 4
+    },
+    "EU6Fwq7SyZv": {
+      "n": 198,
+      "baseline": 104,
+      "hits": 177,
+      "sr": 0.8939393939393939,
+      "spl": 0.6853817037291724,
+      "old_spl": 0.4058681183006072,
+      "gained": 77,
+      "lost": 4
+    },
+    "QUCTc6BB5sX": {
+      "n": 197,
+      "baseline": 178,
+      "hits": 177,
+      "sr": 0.8984771573604061,
+      "spl": 0.764723886380307,
+      "old_spl": 0.755748857826635,
+      "gained": 2,
+      "lost": 3
+    },
+    "TbHJrupSAjP": {
+      "n": 200,
+      "baseline": 136,
+      "hits": 161,
+      "sr": 0.805,
+      "spl": 0.666220551001735,
+      "old_spl": 0.5592842906817638,
+      "gained": 39,
+      "lost": 14
+    },
+    "X7HyMhZNoso": {
+      "n": 200,
+      "baseline": 51,
+      "hits": 182,
+      "sr": 0.91,
+      "spl": 0.7760899807734425,
+      "old_spl": 0.20157852655041616,
+      "gained": 133,
+      "lost": 2
+    },
+    "Z6MFQCViBuw": {
+      "n": 200,
+      "baseline": 175,
+      "hits": 183,
+      "sr": 0.915,
+      "spl": 0.7179460256449184,
+      "old_spl": 0.6942269419751033,
+      "gained": 9,
+      "lost": 1
+    },
+    "oLBMNvg9in8": {
+      "n": 201,
+      "baseline": 125,
+      "hits": 145,
+      "sr": 0.7213930348258707,
+      "spl": 0.5464434225138969,
+      "old_spl": 0.4594725688493491,
+      "gained": 22,
+      "lost": 2
+    },
+    "pLe4wQe7qrG": {
+      "n": 200,
+      "baseline": 190,
+      "hits": 193,
+      "sr": 0.965,
+      "spl": 0.6044702992823899,
+      "old_spl": 0.6147056105124379,
+      "gained": 9,
+      "lost": 6
+    },
+    "x8F5xyUWy9e": {
+      "n": 200,
+      "baseline": 93,
+      "hits": 168,
+      "sr": 0.84,
+      "spl": 0.6533017743960365,
+      "old_spl": 0.31529088026420193,
+      "gained": 78,
+      "lost": 3
+    },
+    "zsNo4HB9uLZ": {
+      "n": 198,
+      "baseline": 167,
+      "hits": 166,
+      "sr": 0.8383838383838383,
+      "spl": 0.659269228649942,
+      "old_spl": 0.6799629622148297,
+      "gained": 2,
+      "lost": 3
+    }
+  }
+}

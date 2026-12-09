@@ -1,0 +1,58 @@
+{
+  "split": "pilot",
+  "expected": 12,
+  "completed": {
+    "official": 12,
+    "dual": 12
+  },
+  "scores": {
+    "official": {
+      "episodes": 12,
+      "successes": 4,
+      "SR": 0.3333333333333333,
+      "SPL": 0.0406190740755145
+    },
+    "dual": {
+      "episodes": 12,
+      "successes": 8,
+      "SR": 0.6666666666666666,
+      "SPL": 0.4936756623742935
+    }
+  },
+  "scenes": {
+    "102816036": {
+      "official": {
+        "episodes": 6,
+        "successes": 1,
+        "SR": 0.16666666666666666,
+        "SPL": 0.04611833283068605
+      },
+      "dual": {
+        "episodes": 6,
+        "successes": 4,
+        "SR": 0.6666666666666666,
+        "SPL": 0.47773979209825224
+      }
+    },
+    "106879080_174887211": {
+      "official": {
+        "episodes": 6,
+        "successes": 3,
+        "SR": 0.5,
+        "SPL": 0.03511981532034295
+      },
+      "dual": {
+        "episodes": 6,
+        "successes": 4,
+        "SR": 0.6666666666666666,
+        "SPL": 0.5096115326503348
+      }
+    }
+  },
+  "paired": {
+    "both": 3,
+    "only_official": 1,
+    "only_dual": 5,
+    "neither": 3
+  }
+}

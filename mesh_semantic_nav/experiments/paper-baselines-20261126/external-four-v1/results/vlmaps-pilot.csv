@@ -1,0 +1,13 @@
+key,category,success,spl,distance_m,steps,stop_reason,skeleton_ever_used
+102816036/13,tv,0,0.0,10.41108131774947,82,at_standable_semantic_region,False
+102816036/18,potted_plant,1,0.07700009113360758,33.746450580705236,217,at_standable_semantic_region,False
+102816036/24,bed,0,0.0,0.0,1,no_same_floor_plan,False
+102816036/25,toilet,0,0.0,0.0,1,no_same_floor_plan,False
+102816036/3,couch,0,0.0,0.0,1,no_same_floor_plan,False
+102816036/9,chair,1,0.7308731309282619,11.035050540505434,75,at_standable_semantic_region,False
+106879080_174887211/0,potted_plant,0,0.0,20.047727339372464,202,at_standable_semantic_region,False
+106879080_174887211/11,tv,0,0.0,3.515248068188771,29,at_standable_semantic_region,False
+106879080_174887211/19,chair,1,0.6004377308208221,13.515249359703313,90,at_standable_semantic_region,False
+106879080_174887211/24,bed,0,0.0,0.0,1,no_same_floor_plan,False
+106879080_174887211/28,toilet,0,0.0,0.0,1,no_same_floor_plan,False
+106879080_174887211/9,couch,0,0.0,0.0,1,no_same_floor_plan,False

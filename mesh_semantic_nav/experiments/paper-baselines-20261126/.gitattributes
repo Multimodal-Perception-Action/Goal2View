@@ -1,0 +1,5 @@
+baselines-2026/** -text
+baselines-2026-full/** -text
+fig5-native/** -text
+fresh-evaluation-20261201/** -text
+*.pkl binary

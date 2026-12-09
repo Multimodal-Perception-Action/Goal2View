@@ -1,0 +1,9 @@
+dataset,method,n,hits,sr,valid_spl,spl,issued_stop,moving,reasons
+hssd,mapg,1248,1019,0.8165064102564102,1217,0.4203678872237479,1193,1234,"{""follower_failed_before_arrival"": 31, ""method_arrived"": 1193, ""no_independent_proposal"": 18, ""step_limit"": 6}"
+hssd,bim,1248,226,0.18108974358974358,1217,0.12762163913614097,772,1228,"{""follower_failed_before_arrival"": 73, ""inspection_quality_exhausted"": 183, ""method_arrived"": 772, ""no_independent_proposal"": 22, ""step_limit"": 198}"
+hssd,hovsg,1248,835,0.6690705128205128,1217,0.42077502471821504,1152,1237,"{""follower_failed_before_arrival"": 34, ""method_arrived"": 1152, ""no_independent_proposal"": 12, ""step_limit"": 50}"
+hssd,ours_archived,1248,1093,0.875801282051282,1217,0.6613753790262925,,,archived original scoring
+mp3d,mapg,2195,1940,0.8838268792710706,2195,0.4294774582625465,2108,2195,"{""follower_failed_before_arrival"": 62, ""method_arrived"": 2108, ""step_limit"": 25}"
+mp3d,bim,2195,573,0.2610478359908884,2195,0.1588806166317841,1496,2193,"{""follower_failed_before_arrival"": 153, ""inspection_quality_exhausted"": 254, ""method_arrived"": 1496, ""step_limit"": 292}"
+mp3d,hovsg,2195,1421,0.647380410022779,2195,0.4390998787766191,1986,2184,"{""follower_failed_before_arrival"": 70, ""method_arrived"": 1986, ""step_limit"": 139}"
+mp3d,ours_archived,2195,1901,0.8660592255125285,2195,0.6831769914863117,,,archived original scoring

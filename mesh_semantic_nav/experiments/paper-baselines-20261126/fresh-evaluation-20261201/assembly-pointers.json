@@ -1,0 +1,62 @@
+{
+  "scenes/108736656_177263304.glb": {
+    "type": "file",
+    "oid": "2826b0f41e4b69e45e084641d0d91adc658614c6",
+    "size": 523520336,
+    "lfs": {
+      "oid": "b9e047daf503ad7d7d600d0bda505546ed584a0c5c677d36e7c74d9da9b9ee4e",
+      "size": 523520336,
+      "pointerSize": 134
+    },
+    "xetHash": "66a01eece4c88edef8d39f8b37d22fe4c91ccd3f8b0316072302be0833f7e873",
+    "path": "scenes/108736656_177263304.glb"
+  },
+  "scenes/107734227_176000091.glb": {
+    "type": "file",
+    "oid": "0ce978b78d9c2943807b6b897496187e80e91384",
+    "size": 813961448,
+    "lfs": {
+      "oid": "1c11b2a05a8d0f9adcf394268e198511ba73bece46ec7812660a66d53a576ef1",
+      "size": 813961448,
+      "pointerSize": 134
+    },
+    "xetHash": "880f413e1f795efe9eeac0da9d39d1ae986d62a4629d6d9ac09859363d4e06c4",
+    "path": "scenes/107734227_176000091.glb"
+  },
+  "scenes/102344049.glb": {
+    "type": "file",
+    "oid": "a7ce3fddeb9186aee949ce24ca327b818ac688c7",
+    "size": 318250044,
+    "lfs": {
+      "oid": "40186933aa6d4fa46af7b1e8f350301e591a56995765d5fad0c0dcb17380715b",
+      "size": 318250044,
+      "pointerSize": 134
+    },
+    "xetHash": "712f60c59be2fb52f407ad68af03513a7373816593839c45d165957beea536da",
+    "path": "scenes/102344049.glb"
+  },
+  "scenes/107734479_176000442.glb": {
+    "type": "file",
+    "oid": "ee69e6537a3320be4e06ce94c9bd14f5ef481e73",
+    "size": 532676404,
+    "lfs": {
+      "oid": "a947ef82dccd0035c0fe387e02be179123b054e59f6ad9ff370e4b5a1aef2852",
+      "size": 532676404,
+      "pointerSize": 134
+    },
+    "xetHash": "400547c6788014f4ea901dc56f19d45f10e9f30c050e062c2f4cfad2db684657",
+    "path": "scenes/107734479_176000442.glb"
+  },
+  "scenes/106365897_174225972.glb": {
+    "type": "file",
+    "oid": "2d70e017cb3add11809f02ed536a1b6accd4da51",
+    "size": 173525256,
+    "lfs": {
+      "oid": "2e4e2fc7dd85542a54f81f0f646bbfa7073dba74c81150244d1913d43b9ed581",
+      "size": 173525256,
+      "pointerSize": 134
+    },
+    "xetHash": "683ec682a34dd9629948ae0d1d2681e80f61857c9afabe5e75d3042ebca7035c",
+    "path": "scenes/106365897_174225972.glb"
+  }
+}

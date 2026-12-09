@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.testdeps/
+*.pyc
+source-update.tar.gz
+*.egg-info/
+.env
+api/
+env/
+core-env/
+assets/
+wheels/

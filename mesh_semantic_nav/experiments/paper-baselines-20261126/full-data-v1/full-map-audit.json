@@ -1,0 +1,483 @@
+{
+  "expected": 42,
+  "verified": {
+    "102343992": {
+      "counts": {
+        "tv": 3,
+        "potted_plant": 11,
+        "toilet": 4,
+        "chair": 2,
+        "bed": 5,
+        "couch": 3
+      },
+      "entities": 28,
+      "max_alignment_m": 0.0
+    },
+    "102344094": {
+      "counts": {
+        "potted_plant": 10,
+        "tv": 2,
+        "chair": 6,
+        "bed": 1,
+        "toilet": 1,
+        "couch": 1
+      },
+      "entities": 21,
+      "max_alignment_m": 0.0
+    },
+    "102344529": {
+      "counts": {
+        "potted_plant": 31,
+        "chair": 13,
+        "tv": 2,
+        "couch": 2,
+        "toilet": 1
+      },
+      "entities": 49,
+      "max_alignment_m": 0.0
+    },
+    "102815835": {
+      "counts": {
+        "potted_plant": 8,
+        "bed": 1,
+        "tv": 1,
+        "chair": 17,
+        "couch": 3,
+        "toilet": 2
+      },
+      "entities": 32,
+      "max_alignment_m": 0.0
+    },
+    "102816036": {
+      "counts": {
+        "potted_plant": 4,
+        "chair": 18,
+        "couch": 11,
+        "tv": 8,
+        "bed": 5,
+        "toilet": 5
+      },
+      "entities": 51,
+      "max_alignment_m": 0.0
+    },
+    "102816114": {
+      "counts": {
+        "chair": 16,
+        "toilet": 2,
+        "couch": 2,
+        "bed": 2
+      },
+      "entities": 22,
+      "max_alignment_m": 0.0
+    },
+    "102816600": {
+      "counts": {
+        "chair": 27,
+        "potted_plant": 32,
+        "couch": 7,
+        "tv": 2,
+        "bed": 6,
+        "toilet": 3
+      },
+      "entities": 77,
+      "max_alignment_m": 0.0
+    },
+    "102816756": {
+      "counts": {
+        "chair": 25,
+        "bed": 4,
+        "potted_plant": 35,
+        "tv": 1,
+        "couch": 4,
+        "toilet": 2
+      },
+      "entities": 71,
+      "max_alignment_m": 0.0
+    },
+    "102817140": {
+      "counts": {
+        "tv": 1,
+        "potted_plant": 20,
+        "chair": 11,
+        "bed": 2,
+        "couch": 1
+      },
+      "entities": 35,
+      "max_alignment_m": 0.0
+    },
+    "103997586_171030666": {
+      "counts": {
+        "potted_plant": 28,
+        "chair": 7,
+        "tv": 2,
+        "couch": 2
+      },
+      "entities": 39,
+      "max_alignment_m": 0.0
+    },
+    "103997586_171030669": {
+      "counts": {
+        "potted_plant": 20,
+        "couch": 4,
+        "chair": 4,
+        "tv": 4,
+        "bed": 3
+      },
+      "entities": 35,
+      "max_alignment_m": 0.0
+    },
+    "103997895_171031182": {
+      "counts": {
+        "toilet": 2,
+        "chair": 7,
+        "couch": 3,
+        "potted_plant": 3,
+        "bed": 1
+      },
+      "entities": 16,
+      "max_alignment_m": 0.0
+    },
+    "104348010_171512832": {
+      "counts": {
+        "chair": 20,
+        "couch": 7,
+        "potted_plant": 35,
+        "bed": 2,
+        "tv": 2,
+        "toilet": 4
+      },
+      "entities": 70,
+      "max_alignment_m": 0.0
+    },
+    "104348028_171512877": {
+      "counts": {
+        "chair": 11,
+        "potted_plant": 18,
+        "tv": 3,
+        "couch": 1,
+        "bed": 2,
+        "toilet": 3
+      },
+      "entities": 38,
+      "max_alignment_m": 0.0
+    },
+    "104348328_171513363": {
+      "counts": {
+        "chair": 13,
+        "potted_plant": 8,
+        "couch": 1,
+        "tv": 2,
+        "bed": 2
+      },
+      "entities": 26,
+      "max_alignment_m": 0.0
+    },
+    "104348361_171513414": {
+      "counts": {
+        "potted_plant": 2,
+        "chair": 5,
+        "tv": 1,
+        "bed": 2,
+        "couch": 1
+      },
+      "entities": 11,
+      "max_alignment_m": 0.0
+    },
+    "104862384_172226319": {
+      "counts": {
+        "toilet": 2,
+        "bed": 3,
+        "couch": 2,
+        "potted_plant": 10,
+        "chair": 10,
+        "tv": 1
+      },
+      "entities": 28,
+      "max_alignment_m": 0.0
+    },
+    "104862417_172226382": {
+      "counts": {
+        "chair": 12,
+        "potted_plant": 7,
+        "tv": 1,
+        "toilet": 4,
+        "bed": 6,
+        "couch": 6
+      },
+      "entities": 36,
+      "max_alignment_m": 0.0
+    },
+    "104862501_172226556": {
+      "counts": {
+        "chair": 19,
+        "couch": 6,
+        "potted_plant": 1,
+        "bed": 6
+      },
+      "entities": 32,
+      "max_alignment_m": 0.0
+    },
+    "105515184_173104128": {
+      "counts": {
+        "chair": 5,
+        "couch": 4,
+        "tv": 2,
+        "bed": 2,
+        "potted_plant": 1
+      },
+      "entities": 14,
+      "max_alignment_m": 0.0
+    },
+    "105515211_173104185": {
+      "counts": {
+        "chair": 4,
+        "bed": 2,
+        "toilet": 2,
+        "potted_plant": 1,
+        "couch": 1
+      },
+      "entities": 10,
+      "max_alignment_m": 0.0
+    },
+    "105515379_173104395": {
+      "counts": {
+        "potted_plant": 24,
+        "bed": 4,
+        "chair": 16,
+        "tv": 3,
+        "couch": 2
+      },
+      "entities": 49,
+      "max_alignment_m": 0.0
+    },
+    "106366104_174226332": {
+      "counts": {
+        "tv": 4,
+        "chair": 6,
+        "toilet": 3,
+        "potted_plant": 3,
+        "bed": 4,
+        "couch": 4
+      },
+      "entities": 24,
+      "max_alignment_m": 0.0
+    },
+    "106366386_174226770": {
+      "counts": {
+        "potted_plant": 25,
+        "couch": 1,
+        "bed": 2,
+        "toilet": 2,
+        "chair": 13,
+        "tv": 1
+      },
+      "entities": 44,
+      "max_alignment_m": 0.0
+    },
+    "106366410_174226806": {
+      "counts": {
+        "potted_plant": 18,
+        "couch": 2,
+        "toilet": 1,
+        "tv": 1,
+        "chair": 14,
+        "bed": 1
+      },
+      "entities": 37,
+      "max_alignment_m": 0.0
+    },
+    "106878858_174886965": {
+      "counts": {
+        "bed": 7,
+        "couch": 2,
+        "tv": 1,
+        "chair": 10,
+        "toilet": 2
+      },
+      "entities": 22,
+      "max_alignment_m": 0.0
+    },
+    "106878867_174886977": {
+      "counts": {
+        "bed": 3,
+        "tv": 1,
+        "chair": 8,
+        "couch": 2,
+        "toilet": 2
+      },
+      "entities": 16,
+      "max_alignment_m": 0.0
+    },
+    "106878915_174887025": {
+      "counts": {
+        "tv": 3,
+        "couch": 2,
+        "potted_plant": 27,
+        "chair": 7,
+        "bed": 2,
+        "toilet": 1
+      },
+      "entities": 42,
+      "max_alignment_m": 0.0
+    },
+    "106878960_174887073": {
+      "counts": {
+        "potted_plant": 14,
+        "chair": 12,
+        "bed": 2,
+        "couch": 4,
+        "toilet": 1
+      },
+      "entities": 33,
+      "max_alignment_m": 0.0
+    },
+    "106879005_174887124": {
+      "counts": {
+        "potted_plant": 12,
+        "chair": 3,
+        "couch": 3,
+        "bed": 2
+      },
+      "entities": 20,
+      "max_alignment_m": 0.0
+    },
+    "106879080_174887211": {
+      "counts": {
+        "couch": 6,
+        "potted_plant": 25,
+        "tv": 3,
+        "toilet": 3,
+        "chair": 16,
+        "bed": 3
+      },
+      "entities": 56,
+      "max_alignment_m": 0.0
+    },
+    "107733960_175999701": {
+      "counts": {
+        "potted_plant": 49,
+        "bed": 4,
+        "couch": 3,
+        "chair": 15
+      },
+      "entities": 71,
+      "max_alignment_m": 0.0
+    },
+    "107734056_175999839": {
+      "counts": {
+        "potted_plant": 13,
+        "chair": 10,
+        "bed": 3,
+        "couch": 2,
+        "toilet": 2,
+        "tv": 2
+      },
+      "entities": 32,
+      "max_alignment_m": 0.0
+    },
+    "107734158_175999998": {
+      "counts": {
+        "chair": 17,
+        "potted_plant": 33,
+        "tv": 2,
+        "couch": 10,
+        "bed": 4
+      },
+      "entities": 66,
+      "max_alignment_m": 0.0
+    },
+    "107734176_176000019": {
+      "counts": {
+        "toilet": 2,
+        "bed": 4,
+        "chair": 19,
+        "tv": 2,
+        "potted_plant": 5,
+        "couch": 2
+      },
+      "entities": 34,
+      "max_alignment_m": 0.0
+    },
+    "107734254_176000121": {
+      "counts": {
+        "tv": 1,
+        "bed": 2,
+        "chair": 13,
+        "couch": 3,
+        "potted_plant": 17
+      },
+      "entities": 36,
+      "max_alignment_m": 0.0
+    },
+    "107734287_176000160": {
+      "counts": {
+        "potted_plant": 20,
+        "tv": 1,
+        "chair": 11,
+        "couch": 5,
+        "bed": 2
+      },
+      "entities": 39,
+      "max_alignment_m": 0.0
+    },
+    "107734338_176000244": {
+      "counts": {
+        "chair": 8,
+        "potted_plant": 11,
+        "couch": 1,
+        "bed": 2,
+        "tv": 1,
+        "toilet": 1
+      },
+      "entities": 24,
+      "max_alignment_m": 0.0
+    },
+    "108736689_177263340": {
+      "counts": {
+        "toilet": 1,
+        "potted_plant": 8,
+        "tv": 1,
+        "chair": 2,
+        "bed": 1,
+        "couch": 1
+      },
+      "entities": 14,
+      "max_alignment_m": 0.0
+    },
+    "108736779_177263484": {
+      "counts": {
+        "potted_plant": 9,
+        "chair": 11,
+        "couch": 2,
+        "bed": 24
+      },
+      "entities": 46,
+      "max_alignment_m": 0.0
+    },
+    "108736800_177263517": {
+      "counts": {
+        "potted_plant": 33,
+        "chair": 12,
+        "bed": 4,
+        "tv": 2,
+        "toilet": 1,
+        "couch": 1
+      },
+      "entities": 53,
+      "max_alignment_m": 0.0
+    },
+    "108736884_177263634": {
+      "counts": {
+        "chair": 17,
+        "tv": 2,
+        "potted_plant": 18,
+        "bed": 2,
+        "toilet": 3,
+        "couch": 2
+      },
+      "entities": 44,
+      "max_alignment_m": 0.0
+    }
+  },
+  "errors": {}
+}
