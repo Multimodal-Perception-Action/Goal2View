@@ -1,27 +1,55 @@
 # Goal2View
 
-**Goal2View: Planning Reachable Views for Object-Goal Navigation**
+**Planning Reachable Views for Object-Goal Navigation**
 
-Goal2View 在已知的实例标注建筑 Mesh 和多高度 Habitat NavMesh 上，为目标类别生成从起点可达、站定后可看见目标的候选位置。规划时先选最短路，再根据预测视角和额外路程预算决定是否换位。执行受阻时可以精细重试或重新选择站位。早期实验、结果表和仓库沿用 DualStance 名称。
+[Paper on arXiv](https://arxiv.org/abs/2612.12694) · [Watch the demo (MP4)](media/goal2view-demo.mp4) · [Evaluation data](paper/data) · [Paper and reproduction guide](paper/README.md)
 
-## 第 640 号投稿终稿
+A robot asked to find a table can know where every table is and still stop with the target at the edge of the camera image. Goal2View plans over pairs of object instances and reachable viewing positions. Given an instance-annotated 3D mesh and a navigation mesh, it weighs a better view against the extra distance needed to get there.
 
-| 材料 | 入口 |
+[![Watch Goal2View compare two table viewpoints and navigate to the selected table in Matterport3D](media/goal2view-preview.jpg)](media/goal2view-demo.mp4)
+
+In the **Figure 1** episode, the shortest route leads to a view whose table falls outside the central image window. Goal2View chooses a second table for an additional **1.30 m of planned travel**. At step 160 it replaces the approach stance for that same table and issues `STOP` at step 170. The video shows the predicted views, the executed route and the agent's camera. [Episode record](paper/data/fig1-method-example.json)
+
+## How it works
+
+1. **Construct reachable views.** Associate object surfaces with nearby, visible standing positions on connected walkable surfaces, including positions at other elevations.
+2. **Choose an approach.** Start with the shortest feasible route. If the predicted target framing is poor, consider alternatives within a bounded detour.
+3. **Recover during execution.** Follow the surface route. When an approach stalls, the agent can retry with finer tracking or select a different stance and replan from its current position.
+
+## Results
+
+Independent Goal2View policy on ObjectNav validation episodes with **known annotated geometry**. SR is success rate. SPL is success weighted by path length.
+
+| Dataset | Successful episodes | SR | SPL |
+| --- | ---: | ---: | ---: |
+| HSSD | 1,159 / 1,248 | 92.87% | 0.7040 |
+| Matterport3D | 1,947 / 2,195 | 88.70% | 0.7055 |
+
+HSSD SPL uses the 1,217 episodes with a finite, positive reference distance. All 2,195 MP3D episodes contribute to both metrics. [Table I data](paper/data/full-summary.csv)
+
+Against each of eight independent baselines on both datasets, Goal2View traveled less far on average on the episodes **both policies solved**. The matching episode set is specific to each baseline. When integrated with those eight external policies, Goal2View improved SR in all 16 comparisons and SPL in 15. [Paired path lengths](paper/data/paired-path-lengths.csv) · [Integration results](paper/data/fig5-plot-data.csv)
+
+## Explore the implementation
+
+| Start here | What you will find |
 | --- | --- |
-| 论文 | [英文匿名投稿 PDF](paper/paper_template.pdf) · [完整中文 PDF](paper/Goal2View-zh.pdf) · [LaTeX 源码、插图和编译说明](paper/README.md) |
-| 主方法 | [候选与路径跟随](mesh_semantic_nav/experiments/paper-baselines-20261126/final-stop-height-v1/frozen_nav.py) · [取景重选和停滞恢复](mesh_semantic_nav/experiments/paper-baselines-20261126/final-stop-height-v1/frozen_policy.py) · [停车条件与执行入口](mesh_semantic_nav/experiments/paper-baselines-20261126/final-stop-height-v1/run.py) |
-| 独立方法与接入实验 | [两种视觉基线的完整评估](mesh_semantic_nav/experiments/paper-baselines-20261126/baselines-2026-full) · [视觉策略接管代码与冻结协议](mesh_semantic_nav/experiments/paper-baselines-20261126/fig5-native) · [额外 HSSD 建筑的冻结评估](mesh_semantic_nav/experiments/paper-baselines-20261126/fresh-evaluation-20261201) |
-| 论文结果 | [表 I 的九种独立策略](paper/data/full-summary.csv) · [图 3 的共同成功路程](paper/data/paired-path-lengths.csv) · [图 5 的八种外部策略接入结果](paper/data/fig5-plot-data.csv) |
+| [Candidate and route planning](mesh_semantic_nav/experiments/paper-baselines-20261126/final-stop-height-v1/frozen_nav.py) | Builds the route to a reachable candidate. |
+| [View selection and recovery](mesh_semantic_nav/experiments/paper-baselines-20261126/final-stop-height-v1/frozen_policy.py) | Compares framing and travel, retries a stalled approach and replaces failed stances. |
+| [Policy execution and stopping](mesh_semantic_nav/experiments/paper-baselines-20261126/final-stop-height-v1/run.py) | Runs the frozen policy and records episode outcomes. |
+| [External policies](mesh_semantic_nav/experiments/paper-baselines-20261126/fig5-native) | Handoff implementation and protocol for the visual policies. |
+| [Reproduction guide](paper/README.md) | Recompute a table from saved scores, locate each figure's inputs or compile the paper. |
 
-## 当前主结果
+Some filenames and result tables retain the project's earlier name, `DualStance`.
 
-| 冻结任务 | 成功 / 总数 | SR | SPL | SPL 有效任务数 |
-| --- | ---: | ---: | ---: | ---: |
-| HSSD ObjectNav | 1,159 / 1,248 | 92.87% | 0.7040 | 1,217 |
-| MP3D ObjectNav | 1,947 / 2,195 | 88.70% | 0.7055 | 2,195 |
+## Citation
 
-上述成绩对应已知标注几何条件下的到达停车版本。SR 按全部回合计算。SPL 的有效回合要求参考路程有限且为正。旧版本和探索性实验各自沿用其冻结输入与评分规则。
-
-## 复核与运行
-
-[论文目录](paper/README.md)列出了图表对应的数据文件和中英文编译方式。[文件校验清单](paper/SHA256SUMS)可用于核对两份 PDF、论文源码及插图。[实验协议](paper/data/hybrid-protocol.json)记录了接入评估使用的代码版本。复跑导航需按相应数据集及模型的许可准备场景资产和第三方权重。
+```bibtex
+@article{kang2026goal2view,
+  title   = {{Goal2View}: Planning Reachable Views for Object-Goal Navigation},
+  author  = {Kang, Zejian and Li, Jingxuan and Chen, Zekai and Shen, Boyang
+             and Ma, Mingyu and Zheng, Kai and Huang, Xiangru},
+  journal = {arXiv preprint arXiv:2612.12694},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.12694}
+}
+```
