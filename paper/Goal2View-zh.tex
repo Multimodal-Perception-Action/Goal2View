@@ -1,0 +1,263 @@
+% !TeX program = xelatex
+\PassOptionsToPackage{no-math}{fontspec}
+\documentclass[conference]{IEEEtran}
+\usepackage{xeCJK}
+\AtBeginDvi{\special{pdf:minorversion 7}}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei,SmallCapsFont=SimSun]{SimSun}\setCJKsansfont{SimHei}\setCJKmonofont{SimSun}}{\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolFang-Regular.otf}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}\setsansfont{Arial}\setmonofont{Courier New}}{\setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Heros}\setmonofont{Latin Modern Mono}}
+\usepackage[numbers]{natbib}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz}
+\usepackage[bookmarks=true,hidelinks]{hyperref}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\hypersetup{pdftitle={Goal2View：面向目标物体导航的可达视点规划},pdfauthor={Zejian Kang, Jingxuan Li, Zekai Chen, Boyang Shen, Mingyu Ma, Kai Zheng, Xiangru Huang}}
+\setlength{\emergencystretch}{1em}
+\linespread{1.01}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+
+\begin{document}
+\title{Goal2View：面向目标物体导航的可达视点规划}
+\author{Zejian Kang, Jingxuan Li, Zekai Chen, Boyang Shen,\\Mingyu Ma, Kai Zheng, Xiangru Huang}
+\maketitle
+
+\begin{abstract}
+
+物体目标导航是家庭机器人检查或取回物品的一项关键能力。给定“桌子”这样的目标类别，即使地图标出了每张桌子的位置，机器人仍需决定接近哪一张、停在哪里。最近的可达站位可能只让桌子出现在画面边缘，因此机器人需要权衡更好视角所需的额外路程。本文提出 Goal2View，将带实例标注的三维网格与导航网格关联，为每个物体找出不同高度上既可达、又能看见它的站位。规划器先考虑路程最短的可行方案。如果预计取景较差，便在额外路程预算内寻找更好的视点。接近目标途中遇到停滞时，机器人可以用精细跟随器重试，也可以改选站位。几何规划器可直接使用该模块，视觉策略可在请求 STOP 或行进停滞时将控制权交给它。在 HSSD 和 MP3D 上，Goal2View 的成功率（SR）和按路径长度加权的成功率（SPL）在九种独立策略中均为最高，HSSD 上分别为 92.87\% 和 0.7040，MP3D 上分别为 88.70\% 和 0.7055。在与基线的全部 16 组比较中，Goal2View 在双方共同成功的任务上平均行走路程均更短。将 Goal2View 分别接入八种外部策略后，16 组比较的 SR 均有提高，15 组的 SPL 有所提高。
+
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{引言}\label{sec:intro}
+家用机器人有时需要看见物体才能回答问题~\cite{mteqa}，也可能需要先走近物体才能完成取放任务~\cite{okrobot}。以“找一张桌子”为例：即使建筑已有带实例标注的三维地图，每张桌子的位置都已知，机器人仍要决定接近哪一张，以及站在哪里。
+
+语义地图可以定位物体~\cite{vlmaps,hovsg}，MT-EQA 的专家策略则按指定物体与画面中央区域的重叠程度为视点排序~\cite{mteqa}。当目标只指定类别时，换一个实例可能得到更好的视角，也可能要走更远。图~\ref{fig:method} 中，起点高度带内没有可行的桌旁站位，机器人却能到达其他高度上的多个站位。从路程最短的站位看，桌子虽然可见，但可见部分落在画面中央窗口之外。选择另一张桌子后，目标进入中央窗口，规划路程增加 1.30 米。
+
+因此，Goal2View 在“物体实例与站位”的组合中进行规划。系统将每个物体的表面与导航网格上能看见该物体的站位关联起来，再保留从起点可达的站位。保留站位的高度，就能区分俯视图上相互重叠的可行走表面。
+
+出发前，规划器先选路程最短的接近方案，预测从终点观察目标的取景效果。若取景不佳，就在额外路程上限内寻找满足取景要求且路程最短的替代站位。执行中仍保留这批候选。接近受阻时，机器人可以更精细地跟随路线，重试当前站位，也可以排除失败站位的邻域，从当前位置重新规划。
+
+本文的贡献如下。
+\begin{itemize}
+\item \textbf{双图站位表示。} 我们将每个物体实例与不同高度上可达、且能看见该实例的站位关联起来。
+\item \textbf{有路程约束的视点选择与停滞恢复。} 该模块可直接接入其他策略，限制改善取景所需的额外路程，并在机器人停滞时恢复导航。
+\item \textbf{跨策略评测。} 在 HSSD 和 MP3D 上，将 Goal2View 分别接入八种基线后，16 组比较的 SR 全部提高，15 组的 SPL 提高。两项最大增益均出现在 HSSD 上，其中 ThreeDiff 的 SR 提高了 81.01 个百分点（pp），BIM 的 SPL 提高了 0.4287。
+\end{itemize}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.99\textwidth]{figures/goal2view-overview.pdf}
+\caption{MP3D 场景 \texttt{X7HyMhZNoso} 第 182 条任务中，机器人规划并执行接近桌子的路线。（a、b）起点高度带内没有可行的桌旁站位。考虑所有可达高度后，双图给出 2,128 个候选，其中 744 个属于 table2。（c）出发前，为改善取景，规划器从 table1（实例 456）改选 table2（实例 377）。（d）完成第 160 步后，恢复模块更换了 table2 旁的站位。机器人在第 170 步发出 STOP。}\label{fig:method}
+\end{figure*}
+
+\section{相关工作}
+\noindent\textbf{语义探索与零样本物体目标导航。} 语义探索利用地图引导对指定目标的搜索~\cite{semexp}。在零样本导航中，CoW 利用视觉信息定位目标~\cite{cow}，ESC 利用常识约束搜索~\cite{esc}，VLFM 借助语言信息评估探索边界的价值~\cite{vlfm}。SG-Nav 在在线构建的场景图上推理~\cite{sgnav}，UniGoal 匹配场景图与目标图~\cite{unigoal}。本文关注如何在已有标注网格上选择可达终点，以及在执行受阻时恢复导航。
+
+\noindent\textbf{三维语义地图。} ConceptFusion 构建多模态三维地图~\cite{conceptfusion}，ConceptGraphs 组织物体间的关系~\cite{conceptgraphs}。VLMaps 将语言描述对应到空间位置~\cite{vlmaps}，HOV-SG 提供层级表示和导航骨架~\cite{hovsg}，BeliefMapNav 对探索过程中的可见性建模~\cite{belief}。Goal2View 将物体表面与可达的观察位置关联起来。
+
+\noindent\textbf{视点与站位选择。} PARTNR 在家具周围采样站位~\cite{partnr}，OK-Robot 评估与目标的距离和可用操作空间~\cite{okrobot}，MT-EQA 按取景质量为视点排序~\cite{mteqa}，MAPG 则按空间概率评分~\cite{mapg}。Goal2View 对改善取景所需的额外路程设置上限。
+
+\noindent\textbf{学习型视觉导航策略。} OVSegDT 将目标文本与分割信息结合~\cite{ovsegdt}，ThreeDiff 根据楼层平面图和 RGB-D 观测预测轨迹~\cite{floverse}。第~\ref{sec:exp} 节采用它们各自公开的权重，评测独立运行的表现，并评测其请求 STOP 或行进停滞时由 Goal2View 接管的效果。
+
+\section{Goal2View：从物体目标到可执行的观察站位}\label{sec:maps}
+给定带实例标注的静态场景网格、导航网格、目标类别 \(c\) 和机器人位姿 \(s\)，Goal2View 生成可行观察站位，在额外路程上限内选择一个站位，并在接近停滞时调整方案。这三个环节共用站位表示 \(g=(i,p)\)，其中 \(i\) 是物体实例，\(p\) 是三维站立位置（图~\ref{fig:method}）。
+
+\subsection{构建可行观察站位集合}
+语义图存储实例标签、水平投影轮廓、高度范围和表面三角面。导航网格（NavMesh）提供站立位置及连通关系。在水平网格各列的中心对导航网格三角面采样，可同时保留俯视投影重叠的多层地面。对于实例 \(i\)，\(P_i\) 包含其轮廓外围带内满足高度条件、且机器人能通过最后一步前进抵达的位置。
+
+随后检查机器人站在这些位置时能够看到多少目标表面。按表面积比例采样 \(N\) 个点。若第 \(k\) 个样本落在朝向目标的相机视场内，且对应射线首次命中实例 \(i\)、命中位置与该样本的距离处于容差内，则 \(a_{ik}(p)=1\)，否则取零。可见样本比例和保留的位置集合为
+\begin{equation}\label{eq:visible}
+\begin{aligned}
+u_i(p)&=\frac{1}{N}\sum_{k=1}^{N}a_{ik}(p),\\
+V_i&=\{p\in P_i:u_i(p)\geq\max(\tau,\alpha\max_{r\in P_i}u_i(r))\}.
+\end{aligned}
+\end{equation}
+绝对阈值 \(\tau\) 排除可见样本过少的位置。相对阈值 \(\alpha\) 要求保留位置的可见样本比例达到该实例最大值的一定比例。多个实例竞争同一位置时，将它分配给可见支持度最高的实例 \(i(p)\)。令 \(I_c\) 为类别 \(c\) 的物体实例集合，\(C(s)\) 为包含起点的可行走连通分量。可行位置和站位集合分别为
+\begin{equation}\label{eq:goalset}
+\begin{aligned}
+G(c,s)&=C(s)\cap\bigcup_{i\in I_c}V_i,\\
+\mathcal G(c,s)&=\{(i(p),p):p\in G(c,s)\}.
+\end{aligned}
+\end{equation}
+水平采样间距为 5 厘米，轮廓外围带宽为 0.75 米。在 \(N=48\) 个目标表面样本中，至少须有 4 个可见（\(\tau=4/48\)），且可见样本比例须达到该实例最大值的 \(\alpha=0.65\) 倍。射线命中位置的容差为 7.5 厘米。
+
+\subsection{以最短路线为基准，在路程上限内改善取景}
+即使目标可见，它也可能落在画面边缘。我们从站位朝向目标发射 \(23\times19\) 的网格射线，用掩码 \(M_g\) 标记首次命中目标的射线。窗口 \(W\) 在水平和垂直两个方向均覆盖画面中央的 60\%。站位取景质量和实例支持度分别为
+\begin{equation}\label{eq:framing}
+\begin{aligned}
+q(g)&=\frac{|M_g\cap W|}{|M_g\cup W|},\\
+r_i&=Q_{0.85}\{q(g):g\in\mathcal G,\ i(g)=i\},
+\end{aligned}
+\end{equation}
+其中 \(Q_{0.85}\) 为第 85 百分位数，\(\mathcal G=\mathcal G(c,s)\)。取这一分位数可减小取景较差的站位对实例评分的影响。对于同一实例和连通分量，同一个边长为 12 厘米的三维网格单元内只评估一个代表站位，其余站位共用该分数。
+
+为衡量改善取景的路程代价，我们先寻找最短的可行路线。记 \(d(s,p)\) 为从起点到站位的测地距离。通过 Habitat 的多目标路径搜索，可得
+\begin{equation}\label{eq:shortest}
+g_0=\arg\min_{g\in\mathcal G}d(s,p(g)),\qquad d_0=d(s,p(g_0)).
+\end{equation}
+令 \(q_0=q(g_0)\)。在起点所在的连通分量 \(C(s)\) 内，对有可行站位的实例取最大支持度 \(r_*=\max_i r_i\)，并令 \(\eta=\min(0.12,0.50r_*)\)。仅当 \(q_0<\eta\) 时考虑重选。替代站位所属实例的支持度须达标，站位的取景质量也须较初选站位有所改善。满足条件的站位集合为
+\begin{equation}\label{eq:alternatives}
+\begin{aligned}
+\mathcal G^+&=\{g\in\mathcal G:r_{i(g)}\geq\eta,\ q(g)\geq\kappa_{i(g)}\},\\
+\kappa_i&=\max\{\min(0.16,0.67r_*),\ 1.75q_0,\ 0.45r_i\}.
+\end{aligned}
+\end{equation}
+令 \(g_+\) 为 \(\mathcal G^+\) 中路线最短的站位。最终选择的站位为
+\begin{equation}\label{eq:select}
+g^*=\begin{cases}
+g_+,&q_0<\eta,\ \mathcal G^+\ne\varnothing,\ d(s,p(g_+))\leq d_0+\Delta,\\
+g_0,&\text{其他情形},
+\end{cases}
+\end{equation}
+记 \(r_0=r_{i(g_0)}\) 为初选实例的支持度。若其支持度较低，则允许更大的额外路程。预算 \(\Delta\) 为
+\begin{equation}\label{eq:budget}
+\Delta=\begin{cases}
+\min(8,\,2+0.5d_0),&r_0<\min(0.075,0.35r_*),\\
+\min(4,\,1+0.32d_0),&\text{其他情形}.
+\end{cases}
+\end{equation}
+式中距离均以米计。只有初始取景较差，且满足取景要求的最近替代站位所需的额外规划路程在上限以内时，才替换最短路线对应的站位 \(g_0\)。
+
+\subsection{根据执行状态恢复导航}
+初始候选集为空时，任务直接结束。常规到达要求机器人位于合格的水平目标网格单元内，且与该单元中某个合格站位的高度差不超过 0.12 米。若在起点就满足这一条件，机器人立即发出 STOP。出发前若改选了视点，机器人直接进入精细跟随。其余情况沿可行走表面跟随规划路线。
+
+在常规跟随期间，如果最近 48 个位置的首尾位移小于 0.45 米，且所有位置距当前位置均小于 1 米，就判定为停滞。遇到停滞或跟随器因失败请求 STOP 时，只有已经选定站位、且尚未尝试换位，才会启动精细重试。精细跟随器的到达半径为 8.5 厘米。当跟随器不再给出移动动作，且机器人与所选站位的三维距离不超过 0.25 米、高度差不超过 0.13 米时，机器人转向目标并停车。
+
+若精细跟随失败，或机器人仍被困在局部区域，系统重新选择终点。令 \(F_t\) 为已经尝试且失败的站位集合。恢复模块在这些站位的邻域之外选择路线最短的候选站位，即
+\begin{equation}\label{eq:recovery}
+\begin{aligned}
+\mathcal G_t&=\{g\in\mathcal G(c,s_t):\min_{f\in F_t}\|p(g)-f\|_2\geq0.42\},\\
+g_t&=\arg\min_{g\in\mathcal G_t}d(s_t,p(g)).
+\end{aligned}
+\end{equation}
+控制器最多尝试三次换位。每次找到替代站位后，就使用同一套地图和剩余动作预算更新终点与路线。满足到达条件时，策略直接发出 STOP，无需满足额外的可见性评分阈值。若无法规划路线或继续前进，基础控制器也可发出 STOP 结束任务。
+
+\begin{table*}[t]\centering\small
+\caption{各策略独立运行的结果。粗体表示最高点估计，估计值下方为按建筑自助重采样得到的 95\% 区间。HSSD 有 1,248 条任务计入 SR、1,217 条计入 SPL，MP3D 两项均计入 2,195 条。部分适配器在跟随失败后会发出 STOP，统一评分器也按相同的成功条件判定这类停车。}\label{tab:independent}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+& \multicolumn{3}{c}{HSSD} & \multicolumn{3}{c}{MP3D}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+策略 & 成功数 & SR (\%) $\uparrow$ & SPL $\uparrow$ & 成功数 & SR (\%) $\uparrow$ & SPL $\uparrow$\\\midrule
+BIM~\cite{bim} (Autom.~Constr.~2026) & 226 & 18.11 & 0.1276 & 573 & 26.10 & 0.1589\\
+ &  & {\footnotesize [14.85, 21.59]} & {\footnotesize [0.1041, 0.1525]} &  & {\footnotesize [17.17, 38.14]} & {\footnotesize [0.1175, 0.1994]}\\\addlinespace[1.5pt]
+HOV-SG~\cite{hovsg} (RSS~2024) & 835 & 66.91 & 0.4208 & 1,421 & 64.74 & 0.4391\\
+ &  & {\footnotesize [60.21, 73.63]} & {\footnotesize [0.3778, 0.4631]} &  & {\footnotesize [52.35, 74.91]} & {\footnotesize [0.3382, 0.5310]}\\\addlinespace[1.5pt]
+OK-Robot~\cite{okrobot} (RSS Demo~2024) & 882 & 70.67 & 0.4940 & 1,598 & 72.80 & 0.5320\\
+ &  & {\footnotesize [66.08, 75.12]} & {\footnotesize [0.4608, 0.5267]} &  & {\footnotesize [66.03, 79.45]} & {\footnotesize [0.4744, 0.5874]}\\\addlinespace[1.5pt]
+MT-EQA~\cite{mteqa} (CVPR~2019) & 947 & 75.88 & 0.4070 & 1,763 & 80.32 & 0.4088\\
+ &  & {\footnotesize [71.63, 80.02]} & {\footnotesize [0.3832, 0.4305]} &  & {\footnotesize [74.59, 85.00]} & {\footnotesize [0.3473, 0.4701]}\\\addlinespace[1.5pt]
+PARTNR~\cite{partnr} (ICLR~2025) & 1,015 & 81.33 & 0.5646 & 1,841 & 83.87 & 0.6192\\
+ &  & {\footnotesize [75.88, 86.44]} & {\footnotesize [0.5323, 0.5948]} &  & {\footnotesize [79.24, 88.49]} & {\footnotesize [0.5391, 0.6835]}\\\addlinespace[1.5pt]
+MAPG~\cite{mapg} (IROS WS~2026) & 1,019 & 81.65 & 0.4204 & 1,940 & 88.38 & 0.4295\\
+ &  & {\footnotesize [76.75, 86.39]} & {\footnotesize [0.3879, 0.4534]} &  & {\footnotesize [84.44, 92.46]} & {\footnotesize [0.3760, 0.4911]}\\\addlinespace[1.5pt]
+OVSegDT~\cite{ovsegdt} (CVPR~2026) & 730 & 58.49 & 0.2773 & 1,227 & 55.90 & 0.2683\\
+ &  & {\footnotesize [53.37, 63.71]} & {\footnotesize [0.2504, 0.3046]} &  & {\footnotesize [45.88, 64.97]} & {\footnotesize [0.2249, 0.3048]}\\\addlinespace[1.5pt]
+ThreeDiff~\cite{floverse} (CVPR~2026) & 142 & 11.38 & 0.0348 & 152 & 6.92 & 0.0211\\
+ &  & {\footnotesize [8.85, 13.94]} & {\footnotesize [0.0268, 0.0429]} &  & {\footnotesize [3.00, 13.22]} & {\footnotesize [0.0095, 0.0389]}\\\addlinespace[1.5pt]
+\textbf{Goal2View（本文）} & \textbf{1,159} & \textbf{92.87} & \textbf{0.7040} & \textbf{1,947} & \textbf{88.70} & \textbf{0.7055}\\
+ &  & {\footnotesize [88.83, 96.38]} & {\footnotesize [0.6709, 0.7334]} &  & {\footnotesize [85.77, 91.49]} & {\footnotesize [0.6676, 0.7425]}\\
+\bottomrule\end{tabular*}
+\end{table*}
+
+\section{实验评估}\label{sec:exp}
+我们依次评测独立导航、额外建筑上的表现、候选站位的几何构造、各组件的消融效果，以及与外部策略组合后的表现。
+
+\subsection{任务、输入与指标}
+我们在 Habitat~\cite{habitat} 中评测 HSSD ObjectNav 验证任务（42 个合成场景、6 个类别）~\cite{hssd} 和 Matterport3D（MP3D，11 个扫描场景、21 个类别）~\cite{mp3d}。对于每条任务，所有策略使用相同的起始位姿、目标类别和 500 步动作预算。成功要求策略发出 STOP，且停车点到某一官方目标视点的测地距离严格小于 0.1 米。只有评分器可访问参考视点和参考距离。
+
+成功率 SR 统计全部任务。对第 \(j\) 条任务，路径长度加权成功率的单任务得分为 \(S_jd_j/\max(d_j,\ell_j)\)，其中 \(S_j\) 表示成功与否，\(d_j\) 为起点到参考视点的初始距离，\(\ell_j\) 为实际路程~\cite{spl}。HSSD 的 1,248 条任务均计入 SR，其中 31 条初始参考距离非有限值，因此 1,217 条计入 SPL；MP3D 的两项指标均使用 2,195 条任务。各策略的运行结果按数据集、场景和 Habitat 加载时分配的任务编号配对。表~\ref{tab:independent} 的 95\% 百分位区间来自 10,000 次建筑级自助重采样。HSSD 合并同一建筑的变体后包含 41 栋基础建筑，MP3D 包含 11 栋。每次重采样按原有效记录汇总各建筑的任务结果。其余配对区间按评测场景聚类。这些区间衡量抽样不确定性，不反映随机种子间的波动。
+
+\subsection{已知网格上的独立导航}
+各独立策略使用相同的场景标注和任务，并保留各自的候选生成与执行规则。六种几何方法适配版均可访问带标注的场景网格、全部合格实例、模拟器位姿和多高度 NavMesh。BIM 使用巡检评分~\cite{bim}，HOV-SG 根据导航骨架生成候选和路线，OK-Robot、MT-EQA 与 PARTNR 保留各自的站位偏好，MAPG 在实例周围采样并评分。不同方法的采样预算和到达行为可以不同。
+
+两种学习策略在已知网格上共用碰撞几何、起点、动作预算和评分器，公开权重均保持冻结。OVSegDT 保留原有相机和六动作策略，目标掩码由标注网格渲染得到。ThreeDiff 使用 RGB-D 观测和起点高度处的 NavMesh 平面图，并以重复的起点观测初始化历史。适配器将路点转换为 Habitat 动作，无需真实目标坐标。当目标在相机中可见、机器人到其包围盒的水平距离不超过 1 米，且机器人高度介于盒底下方 1.5 米和盒顶上方 0.3 米之间时，适配器发出 STOP。轨迹片段因受阻或未产生动作而累计达到 15 个时，适配器也会发出 STOP。
+
+Goal2View 的 SR 和 SPL 在独立策略中均取得最高点估计（表~\ref{tab:independent}）。与 MAPG 相比，仅 Goal2View 成功与仅 MAPG 成功的任务数，在 HSSD 上分别为 156 和 16，在 MP3D 上分别为 172 和 165。MP3D 上 SR 提高 0.32 个百分点（95\% 区间为 $[-3.51,4.87]$），SPL 提高 0.2760（$[0.2201,0.3283]$）。在全部 16 组比较中，Goal2View 在双方共同成功的任务上平均行走路程都更短（图~\ref{fig:paths}）。在 Goal2View 和 MAPG 共同成功的 1,775 条 MP3D 任务上，两者比最短路径平均多走 1.66 米和 9.32 米。
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.99\textwidth]{independent-all-methods-figure.pdf}
+\caption{不同策略可以接近不同的沙发实例并取得成功。各列展示在 MP3D 场景 \texttt{2azQ1b91cZZ} 的第 37 条任务中，从同一起点出发的路线与终止视图。画面按各自记录的位姿、以统一的 $79^\circ$ 视场角回放。红色实线表示实际轨迹，虚线参考路线以星形标记结束。方形表示发出 STOP，叉号表示达到动作上限。红色轮廓勾勒出画面中可见的已标注沙发。}\label{fig:views}
+\end{figure*}
+
+图~\ref{fig:views} 同时展示了实例选择和停车行为。Goal2View 和 PARTNR 均停在沙发 59 附近并成功，实际路程分别为 14.29 米和 18.59 米；MAPG 行走 27.29 米后到达沙发 193。MT-EQA 的终止位置距一个合格视点仅 0.074 米，但未在 500 个动作内发出 STOP。
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/excess-path-length.pdf}
+\caption{共同成功任务上的额外路程。每对柱子仅统计 Goal2View 与对应独立基线均成功的任务。柱高为平均实际路程减去同一批任务的平均真值最短路程，\textit{n} 为共同成功的任务数。}\label{fig:paths}\end{figure}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{冻结策略后，在另选的 5 栋 HSSD 建筑上评测的结果。九种策略使用相同的 135 条项目留出任务。}\label{tab:additional}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+策略 & 成功数 & SR (\%) $\uparrow$ & SPL $\uparrow$\\\midrule
+BIM~\cite{bim} (Autom.~Constr.~2026) & 26 & 19.26 & 0.1268\\
+HOV-SG~\cite{hovsg} (RSS~2024) & 88 & 65.19 & 0.4185\\
+OK-Robot~\cite{okrobot} (RSS Demo~2024) & 87 & 64.44 & 0.4534\\
+MT-EQA~\cite{mteqa} (CVPR~2019) & 98 & 72.59 & 0.3871\\
+PARTNR~\cite{partnr} (ICLR~2025) & 104 & 77.04 & 0.5442\\
+MAPG~\cite{mapg} (IROS WS~2026) & 110 & 81.48 & 0.4440\\
+OVSegDT~\cite{ovsegdt} (CVPR~2026) & 83 & 61.48 & 0.2636\\
+ThreeDiff~\cite{floverse} (CVPR~2026) & 16 & 11.85 & 0.0398\\
+\textbf{Goal2View（本文）} & \textbf{127} & \textbf{94.07} & \textbf{0.7040}\\
+\bottomrule\end{tabular*}\end{table}
+
+\subsection{在额外 HSSD 建筑上的评测}\label{sec:additional}
+开发期间曾查看本次 MP3D 评测建筑中的失败案例。为在额外的 HSSD 建筑上评测，我们冻结了代码和参数，根据实验记录与运行产物排除先前使用的建筑及其编号变体，再按固定哈希顺序选取 5 栋建筑。每个可用类别选取 5 条任务，共 135 条，均在评测前固定，未根据结果调参或替换任务。这 5 栋建筑来自 HSSD 训练划分，由本项目单独留出。现有记录无法排除预训练使用过这些建筑，或研究人员在开发期间有过未记录的接触。
+
+九种策略均按统一协议在这 135 条任务上接受评测。我们核验了几何策略的轨迹复现、学习策略的权重加载以及动作回放。所有任务的初始参考距离均为有限值，因此两项指标都使用全部 135 条任务。
+
+Goal2View 的两项指标均取得最高点估计（表~\ref{tab:additional}）。SR 比 MAPG 高 12.59 个百分点，SPL 比 PARTNR 高 0.1597。穷举 $5^5$ 种建筑级自助抽样得到的描述性 95\% 区间分别为 $[-0.69,27.20]$ 和 $[0.0815,0.2236]$。SR 差值的区间跨过零，表明仅凭 5 栋建筑还难以精确估计成功率增益。
+
+\subsection{共用控制器时，候选站位几何构造的作用}
+\begin{table}[t]\centering\small\caption{在共用控制器且候选数上限相同的条件下，双图候选提高了 SR 和 SPL。SR 以百分数表示。}\label{tab:cap}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{HSSD} & \multicolumn{2}{c}{MP3D}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+候选来源 & SR (\%) $\uparrow$ & SPL $\uparrow$ & SR (\%) $\uparrow$ & SPL $\uparrow$\\\midrule
+Habitat 无遮挡站位 & 60.50 & 0.2963 & 55.76 & 0.2783\\
+双图停靠区 & 66.91 & 0.3790 & 57.77 & 0.3615\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.88\columnwidth]{figures/ablation-single-column.pdf}
+\caption{停滞恢复和使用全部可达高度带来的提升最大。蓝色、橙色分别表示 HSSD、MP3D。前两项对照先在关闭重选时加入恢复，再在恢复开启时加入重选，均使用全部可达高度。最后一项比较解除起点高度限制的效果。误差线表示按场景自助重采样得到的 95\% 置信区间，pp 表示百分点。}\label{fig:mechanisms}
+\end{figure}
+
+固定基础控制器，仅替换它使用的候选池。Habitat 方案在 NavMesh 上采样，并通过静态网格上的首次射线求交筛选无遮挡站位；Goal2View 使用第~\ref{sec:maps} 节构建的多高度停靠区。两组都考虑全部合格实例，每个实例最多保留 32 个候选，每条任务最多 256 个，候选池为空的任务也保留。两组共用最短路线选点、动作预算与评分器。表~\ref{tab:independent} 中的完整 Goal2View 使用完整候选池，并启用基于取景质量的站位重选和停滞恢复。
+
+使用双图候选后，HSSD 的 SPL 提高 0.0826（95\% 区间为 $[0.0540,0.1122]$），MP3D 提高 0.0831（$[0.0100,0.1618]$）（表~\ref{tab:cap}）。SR 在 HSSD 上提高 6.41 个百分点（$[1.85,10.90]$），在 MP3D 上提高 2.00 个百分点（$[-11.88,14.74]$）；MP3D 上的成功率增益随场景变化较大。
+
+统一上限约束的是候选容量。实际候选数与构建成本仍可能不同，Habitat 与双图的候选数中位数在 HSSD 上分别为 53 和 64，在 MP3D 上分别为 201 和 252。在两种方案共同成功的 HSSD 571 条、MP3D 734 条任务上，平均路程分别从 13.00 米降至 11.05 米、从 15.01 米降至 13.29 米。
+
+\subsection{站位重选、停滞恢复与终点高度}
+我们交叉开启或关闭站位重选与停滞恢复，固定候选池、到达规则、动作预算和精细跟随器（图~\ref{fig:mechanisms}）。关闭重选时，若取景条件触发精细跟随，机器人仍朝原终点行进。
+
+仅开启恢复，在 HSSD 和 MP3D 上分别增加 70 和 85 条成功任务，并取得最高 SPL。仅开启重选，HSSD 少成功 2 条，MP3D 多成功 38 条。在恢复已经开启的条件下再加入重选，HSSD 上新增成功 7 条、失去成功 1 条，MP3D 上分别为 65 条和 26 条。两者同时开启时 SR 最高，但 SPL 略低于仅开启恢复。
+
+将终点限制在起点高度的 $\pm0.50$ 米范围内，仍允许路线自由经过其他高度。解除终点高度限制后，HSSD 多成功 6 条。在 MP3D 上，原先候选池为空的任务有 473 条重新获得候选，新增成功 463 条、失去成功 2 条，SR 净提高 21.00 个百分点（$[8.43,34.29]$）。
+
+\begin{figure}[t]\centering
+\includegraphics[width=.88\columnwidth]{figures/transfer-single-column.pdf}
+\caption{八种外部方法接入 Goal2View 后，成功率均有所提高。空心圆表示独立策略，箭头端点表示组合策略。蓝色表示 HSSD，橙色表示 MP3D。}\label{fig:transfer}
+\end{figure}
+
+\subsection{将 Goal2View 接入外部策略}
+六种几何适配版保留原有的站位评分、候选提名或路径规划方式，其中 HOV-SG 保留其路径规划。Goal2View 提供多高度候选池、站位重选、停滞恢复与到达规则。因此，这一对照衡量的是候选生成与执行规则共同改变的效果（图~\ref{fig:transfer}）。
+
+当 OVSegDT 或 ThreeDiff 请求 STOP，或最近 48 个位置满足第~\ref{sec:maps} 节的停滞条件时，Goal2View 接管后续导航。在 HSSD 的 1,248 条 ThreeDiff 任务中，800 条因停滞触发接管，446 条因原策略请求 STOP 触发接管，另有 2 条全程由原策略执行。我们核验了轨迹回放中的机器人位置。Goal2View 使用剩余动作预算，无法访问评分器的距离或任务结果。
+
+接入 Goal2View 后，全部 16 组比较的 SR 均有提高，15 组的 SPL 提高。例外是 MP3D 上的 OK-Robot：接入后有 497 条原先失败的任务转为成功，70 条原先成功的任务转为失败，SPL 从 0.5320 降至 0.5196。在接入前后均成功的 1,528 条任务上，平均路程从 9.68 米增至 15.56 米。
+
+\emph{失败案例。} 在 MP3D 的 248 条失败任务中，图片和座具两类合计占 143 条。Goal2View 在 161 条图片类任务中成功 63 条，在 87 条座具类任务中成功 42 条，在 434 条椅子类任务中成功 433 条。要单独估计物体类别的影响，还需控制距离、建筑和几何条件。
+
+\section{结论}\label{sec:conclusion}
+Goal2View 利用不同高度上的可达观察站位选择接近方案，并在执行停滞时调整方案。在 HSSD 和 MP3D 上，与各独立基线分别比较时，Goal2View 在双方共同成功的任务上平均路程更短；将它接入八种外部策略，也都能提高这两套数据集上的成功率。这些结果以已知的静态场景网格和模拟器提供的位姿为前提。后续仍需在更多与开发阶段不重叠的建筑中评测，并研究在线建图、位姿不确定性和实体机器人部署。
+
+\clearpage
+
+\bibliographystyle{plainnat}
+
+\bibliography{references}
+
+\end{document}

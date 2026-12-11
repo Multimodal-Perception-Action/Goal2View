@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "host": "105",
+  "reference_host": "106",
+  "methods": {
+    "threediff_mesh_stop": {
+      "checks": {
+        "actions": false,
+        "positions": false,
+        "success": true,
+        "spl": true,
+        "final": false,
+        "final_pose": false,
+        "sensor_poses": false
+      },
+      "actions": 202,
+      "success": 0,
+      "spl": 0.0
+    },
+    "ovsegdt_gt_mask": {
+      "checks": {
+        "actions": true,
+        "positions": true,
+        "success": true,
+        "spl": true,
+        "final": true,
+        "final_pose": true,
+        "sensor_poses": true
+      },
+      "actions": 500,
+      "success": 0,
+      "spl": 0.0
+    }
+  },
+  "eligible_methods": [
+    "ovsegdt_gt_mask"
+  ],
+  "excluded_methods": [
+    "threediff_mesh_stop"
+  ],
+  "full_manifest_sha256": "1654984837a89a7ea430bfa6b6f83a0f569a5b4c166679216953f8d97b16c60b",
+  "protocol_sha256": "5e9a0d7914e2554fbf44d9af47c47b5601b75dee3e2dfe1764f4fd3143e8eff0",
+  "unchanged_files": 679,
+  "note": "OVSegDT alone is eligible for delegation: its control matches actions, positions, terminal camera poses and scores exactly. ThreeDiff showed an action difference at step 116 and remains entirely on 106."
+}

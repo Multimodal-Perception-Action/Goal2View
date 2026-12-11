@@ -1,0 +1,21 @@
+{
+  "all_native_object_hashes_verified": true,
+  "manifest_sha256": "a67cbaf0b0a67835693252fd2e61aeab52a01d2dac0c3fccda2af051534934ab",
+  "native_object_bytes": 3626536139,
+  "native_object_files": 20586,
+  "navigation_entities": 1543,
+  "revision": "4369cb9876214c7fbebcf552eb532380e4d287e4",
+  "scene_stage_and_shared_metadata_bytes": 183833399,
+  "scenes": 42,
+  "semantic_maps": 42,
+  "supplement_sha256": "85303719f1869b13c0fbb68d04e926ebbddc8426719436ed1ebe14f50d6d3e05",
+  "templates": 6195,
+  "unique_native_asset_bytes_including_scene_stage_and_metadata": 3810369538,
+  "unique_scene_stage_and_shared_metadata_files": 170,
+  "unpublished_manipulation_references": [
+    [
+      "106879005_174887124",
+      "objects/4/48cd53138fee8b9608e3bf5bd30ee5c52946c00a.filteredSupportSurface.glb"
+    ]
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "policy": {
+    "name": "PointNavResNetPolicy",
+    "action_distribution_type": "categorical",
+    "action_dist": {
+      "use_log_std": true,
+      "use_softplus": false,
+      "std_init": "???",
+      "log_std_init": 0.0,
+      "use_std_param": false,
+      "clamp_std": true,
+      "min_std": 1e-06,
+      "max_std": 1,
+      "min_log_std": -5,
+      "max_log_std": 2,
+      "action_activation": "tanh",
+      "scheduled_std": false
+    },
+    "obs_transforms": {},
+    "hierarchical_policy": "???"
+  },
+  "sensors": {
+    "objectgoal_sensor": {
+      "type": "ObjectGoalSensor",
+      "goal_spec": "TASK_CATEGORY_ID",
+      "goal_spec_max_val": 50
+    },
+    "compass_sensor": {
+      "type": "CompassSensor"
+    },
+    "gps_sensor": {
+      "type": "GPSSensor",
+      "dimensionality": 2
+    }
+  },
+  "agents": {
+    "main_agent": {
+      "height": 0.88,
+      "radius": 0.18,
+      "sim_sensors": {
+        "rgb_sensor": {
+          "type": "HabitatSimRGBSensor",
+          "height": 256,
+          "width": 256,
+          "position": [
+            0.0,
+            0.88,
+            0.0
+          ],
+          "orientation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hfov": 79,
+          "sensor_subtype": "PINHOLE",
+          "noise_model": "None",
+          "noise_model_kwargs": {}
+        }
+      },
+      "is_set_start_state": false,
+      "start_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "start_rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "joint_start_noise": 0.1,
+      "robot_urdf": "data/robots/hab_fetch/robots/hab_fetch.urdf",
+      "robot_type": "FetchRobot",
+      "ik_arm_urdf": "data/robots/hab_fetch/robots/fetch_onlyarm.urdf"
+    }
+  },
+  "actions": [
+    "stop",
+    "move_forward",
+    "turn_left",
+    "turn_right",
+    "look_up",
+    "look_down"
+  ],
+  "gym": {
+    "auto_name": "",
+    "obs_keys": null,
+    "action_keys": null,
+    "achieved_goal_keys": [],
+    "desired_goal_keys": []
+  },
+  "hidden": 512,
+  "recurrent_layers": 2,
+  "backbone": "resnet50_clip_avgpool",
+  "rnn": "LSTM",
+  "n_state_keys": 350,
+  "non_actor_keys": [],
+  "weights": {
+    "actor_critic.net.prev_action_embedding.weight": [
+      7,
+      32
+    ],
+    "actor_critic.net.obj_categories_embedding.weight": [
+      6,
+      32
+    ],
+    "actor_critic.net.gps_embedding.weight": [
+      32,
+      2
+    ],
+    "actor_critic.net.gps_embedding.bias": [
+      32
+    ],
+    "actor_critic.net.compass_embedding.weight": [
+      32,
+      2
+    ],
+    "actor_critic.net.compass_embedding.bias": [
+      32
+    ],
+    "actor_critic.net.visual_fc.0.weight": [
+      512,
+      2048
+    ],
+    "actor_critic.net.visual_fc.0.bias": [
+      512
+    ],
+    "actor_critic.net.state_encoder.rnn.weight_ih_l0": [
+      2048,
+      640
+    ],
+    "actor_critic.net.state_encoder.rnn.weight_hh_l0": [
+      2048,
+      512
+    ],
+    "actor_critic.net.state_encoder.rnn.bias_ih_l0": [
+      2048
+    ],
+    "actor_critic.net.state_encoder.rnn.bias_hh_l0": [
+      2048
+    ],
+    "actor_critic.net.state_encoder.rnn.weight_ih_l1": [
+      2048,
+      512
+    ],
+    "actor_critic.net.state_encoder.rnn.weight_hh_l1": [
+      2048,
+      512
+    ],
+    "actor_critic.net.state_encoder.rnn.bias_ih_l1": [
+      2048
+    ],
+    "actor_critic.net.state_encoder.rnn.bias_hh_l1": [
+      2048
+    ],
+    "actor_critic.action_distribution.linear.weight": [
+      6,
+      512
+    ],
+    "actor_critic.action_distribution.linear.bias": [
+      6
+    ],
+    "actor_critic.critic.fc.weight": [
+      1,
+      512
+    ],
+    "actor_critic.critic.fc.bias": [
+      1
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+dataset,reference,other,common,reference_only,other_only,reference_length_m,other_length_m
+hssd,detour,hov,12,0,0,8.557903000469713,8.35598553145031
+mp3d,detour,hov,8,1,0,10.886042770566648,13.575760357263428

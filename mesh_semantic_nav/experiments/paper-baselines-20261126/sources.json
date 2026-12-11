@@ -1,0 +1,47 @@
+{
+  "code": [
+    {
+      "repository": "3dlg-hcvc/hssd",
+      "revision": "7fcc13489ce7c790eb64f66be988763e2df74bb5",
+      "url": "https://github.com/3dlg-hcvc/hssd/tree/7fcc13489ce7c790eb64f66be988763e2df74bb5"
+    },
+    {
+      "repository": "concept-graphs/concept-graphs",
+      "revision": "93277a02bd89171f8121e84203121cf7af9ebb5d",
+      "url": "https://github.com/concept-graphs/concept-graphs/tree/93277a02bd89171f8121e84203121cf7af9ebb5d"
+    },
+    {
+      "repository": "changhaonan/OVSG",
+      "revision": "842f3ead2df43e8ab5bd68fe24fcf595dfd19fed",
+      "url": "https://github.com/changhaonan/OVSG/tree/842f3ead2df43e8ab5bd68fe24fcf595dfd19fed"
+    },
+    {
+      "repository": "MIT-SPARK/Clio",
+      "revision": "f912b7c08fb0e029d80fd6b05eccee5009199ce4",
+      "url": "https://github.com/MIT-SPARK/Clio/tree/f912b7c08fb0e029d80fd6b05eccee5009199ce4"
+    },
+    {
+      "repository": "BJHYZJ/DovSG",
+      "revision": "b355987a1ca586f7756f025820fddc24166d75af",
+      "url": "https://github.com/BJHYZJ/DovSG/tree/b355987a1ca586f7756f025820fddc24166d75af"
+    },
+    {
+      "repository": "wikiahuang/floverse",
+      "revision": "198906118644d37eb0ddea23318fcfb416b8561e",
+      "url": "https://github.com/wikiahuang/floverse/tree/198906118644d37eb0ddea23318fcfb416b8561e"
+    }
+  ],
+  "hssd_checkpoints_revision": "9c5c51a84bc77521c9227e222352a05ba3631bb5",
+  "weights": [
+    {
+      "path": "hssd_pretrained_to_hm3d_best.pth",
+      "size": 116583313,
+      "sha256": "a2767cec67cdbd53f7641a5230cfec1797fe1bbcad06f0b1d095e79b0f2db638"
+    },
+    {
+      "path": "procthor_pretrained_to_hm3d_best.pth",
+      "size": 116583441,
+      "sha256": "8942832945d40be5f2d0557effd3d75bc4428f44aee9e9917f4f63eb14fdf7ec"
+    }
+  ]
+}

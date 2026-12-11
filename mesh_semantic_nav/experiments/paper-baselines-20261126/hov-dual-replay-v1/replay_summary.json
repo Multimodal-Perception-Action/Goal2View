@@ -1,0 +1,81 @@
+{
+  "hov_only": {
+    "n": 41,
+    "first_fork": {
+      "different_initial_endpoint": 37,
+      "same_endpoint_different_route": 4
+    },
+    "stops": {
+      "at_standable_semantic_region": 34,
+      "no_same_floor_plan": 7
+    },
+    "controls": {
+      "loss_rescued_winner_still_wins": 5,
+      "both_follow_endpoint": 27,
+      "not_applicable": 4,
+      "neither_changes_outcome": 4,
+      "winner_lost_loser_still_fails": 1
+    },
+    "both_self_actions_match": 36,
+    "ever_in_10cm": 5,
+    "median_failed_distance_semantic_stop": 0.800248771905899,
+    "different_end_same_instance": 26,
+    "different_end_different_instance": 11
+  },
+  "dual_only": {
+    "n": 30,
+    "first_fork": {
+      "same_endpoint_different_route": 9,
+      "different_initial_endpoint": 17,
+      "one_has_no_initial_plan": 4
+    },
+    "stops": {
+      "at_standable_semantic_region": 12,
+      "no_same_floor_plan": 15,
+      "500_step_limit": 2,
+      "no_valid_forward_motion": 1
+    },
+    "controls": {
+      "not_applicable": 13,
+      "both_follow_endpoint": 11,
+      "neither_changes_outcome": 5,
+      "loss_rescued_winner_still_wins": 1
+    },
+    "both_self_actions_match": 17,
+    "ever_in_10cm": 2,
+    "median_failed_distance_semantic_stop": 0.49315252900123596,
+    "different_end_same_instance": 11,
+    "different_end_different_instance": 6
+  },
+  "max_pose_error_m": 0.0,
+  "scene_bootstrap_95pct_dual_minus_hov": {
+    "draws": 20000,
+    "sr": [
+      -0.027287319422150885,
+      0.007987220447284345
+    ],
+    "spl": [
+      0.012152508039845402,
+      0.04524033285809049
+    ]
+  },
+  "cross_runs": 216,
+  "example_keys": [
+    {
+      "tag": "both_follow_endpoint",
+      "key": "102344529/12"
+    },
+    {
+      "tag": "same_endpoint_different_route",
+      "key": "102344529/25"
+    },
+    {
+      "tag": "neither_changes_outcome",
+      "key": "103997586_171030666/8"
+    },
+    {
+      "tag": "one_has_no_initial_plan",
+      "key": "103997586_171030666/21"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+key,instance,candidates,available,selected,success,spl,length_m,steps,reason
+2azQ1b91cZZ/153,20,0,False,False,0,0.0,0.0,1,no_endpoint
+2azQ1b91cZZ/14,67,100,True,False,0,0.0,10.499998645290201,69,face_target_and_stop
+2azQ1b91cZZ/7,30,100,True,True,1,0.8399716204318627,8.750002743630231,58,face_target_and_stop
+2azQ1b91cZZ/53,225,100,True,False,0,0.0,6.999999909586545,73,repeated_near_goal_cycle_face_and_stop
+2azQ1b91cZZ/30,67,100,True,False,0,0.0,6.500005914469113,45,face_target_and_stop
+2azQ1b91cZZ/151,579,25,True,True,1,0.8969180779804443,18.98704035236587,119,face_target_and_stop
+QUCTc6BB5sX/32,313,40,True,True,1,0.9035453534162351,12.749999630524414,76,face_target_and_stop
+QUCTc6BB5sX/92,307,100,True,True,1,0.9547326458669906,19.506573467664104,99,face_target_and_stop
+QUCTc6BB5sX/55,455,63,True,True,1,0.941698576497067,8.742551387161994,54,face_target_and_stop
+QUCTc6BB5sX/164,261,41,False,False,0,0.0,4.785645619514766,42,face_target_and_stop
+QUCTc6BB5sX/120,126,100,True,True,1,0.8569717275356592,9.011944925330077,60,face_target_and_stop
+QUCTc6BB5sX/80,66,70,True,False,0,0.0,6.283186248084499,47,follower_no_action

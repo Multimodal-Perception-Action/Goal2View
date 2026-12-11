@@ -1,0 +1,44 @@
+{
+  "hssd": {
+    "wide/mapg": {
+      "fixed_instance_checked": 1248,
+      "resampled": 485,
+      "unchanged_count": 763,
+      "hit_disagreements": 0,
+      "length_diff_over_1cm": 0
+    },
+    "wide/visibility": {
+      "fixed_instance_checked": 1248,
+      "resampled": 485,
+      "unchanged_count": 763,
+      "hit_disagreements": 0,
+      "length_diff_over_1cm": 0
+    },
+    "detour_vs_original_surface": {
+      "paired": 1248,
+      "hit_disagreements": 0,
+      "length_diff_over_1cm": 0
+    }
+  },
+  "mp3d": {
+    "wide/mapg": {
+      "fixed_instance_checked": 2195,
+      "resampled": 951,
+      "unchanged_count": 1244,
+      "hit_disagreements": 0,
+      "length_diff_over_1cm": 0
+    },
+    "wide/visibility": {
+      "fixed_instance_checked": 2195,
+      "resampled": 951,
+      "unchanged_count": 1244,
+      "hit_disagreements": 0,
+      "length_diff_over_1cm": 0
+    },
+    "detour_vs_original_surface": {
+      "paired": 2195,
+      "hit_disagreements": 0,
+      "length_diff_over_1cm": 0
+    }
+  }
+}

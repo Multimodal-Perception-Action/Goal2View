@@ -1,0 +1,5 @@
+{
+  "original_sha256": "8f424d184620313cfbd0e4a23d3348ed218b7e4392a2e792d8168c25cbc667cb",
+  "corrected_sha256": "d45f1ccbe5edae8bdba26e62e331375f4f9eba8686cc145ae4176e0f891ea344",
+  "change": "Allow zero backend calls only for no route, exclusively turns/STOP, and exact action and position replay against the original Detour trajectory. Habitat can shift the rotation height by micrometres. A building lock lets extra workers pick up expensive MT-EQA buildings. Policy and official scores unchanged."
+}

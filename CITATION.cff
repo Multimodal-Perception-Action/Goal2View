@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use Goal2View, please cite the accompanying paper."
+title: "Goal2View: Planning Reachable Views for Object-Goal Navigation"
+type: software
+authors:
+  - family-names: Kang
+    given-names: Zejian
+  - family-names: Li
+    given-names: Jingxuan
+  - family-names: Chen
+    given-names: Zekai
+  - family-names: Shen
+    given-names: Boyang
+  - family-names: Ma
+    given-names: Mingyu
+  - family-names: Zheng
+    given-names: Kai
+  - family-names: Huang
+    given-names: Xiangru
+repository-code: "https://github.com/Multimodal-Perception-Action/Goal2View"
+url: "https://arxiv.org/abs/2612.12694"
+preferred-citation:
+  type: article
+  title: "Goal2View: Planning Reachable Views for Object-Goal Navigation"
+  authors:
+    - family-names: Kang
+      given-names: Zejian
+    - family-names: Li
+      given-names: Jingxuan
+    - family-names: Chen
+      given-names: Zekai
+    - family-names: Shen
+      given-names: Boyang
+    - family-names: Ma
+      given-names: Mingyu
+    - family-names: Zheng
+      given-names: Kai
+    - family-names: Huang
+      given-names: Xiangru
+  journal: arXiv
+  year: 2026
+  doi: "10.48550/arXiv.2612.12694"
+  url: "https://arxiv.org/abs/2612.12694"

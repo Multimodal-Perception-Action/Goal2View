@@ -1,0 +1,99 @@
+{
+  "scene": "102816036",
+  "original_episode": "102816036/25",
+  "format": "registered OpenCV camera-to-world, floor Z-up, metres, 640 x 480",
+  "initial_views_with_visible_chair": 5,
+  "minimum_native_detection_count": 3,
+  "notes": "Five planned initial camera centres and two separate update centres; source visibility verifies support, learned instance association is unverified.",
+  "source_world_to_zup": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "frames": [
+    {
+      "phase": "initial",
+      "lateral_m": -0.3,
+      "path": "initial/0.npz",
+      "sha256": "6119074cdf9c680041a9065be0c81131a1137a3c22e28482ef179f17ff46e727",
+      "visible_source_chair_pixels": 4392
+    },
+    {
+      "phase": "initial",
+      "lateral_m": -0.15,
+      "path": "initial/1.npz",
+      "sha256": "0ec679d5912215cd46c8c738c7967b2731f4dbeba4af13938051cb11b9c2792b",
+      "visible_source_chair_pixels": 5704
+    },
+    {
+      "phase": "initial",
+      "lateral_m": 0.0,
+      "path": "initial/2.npz",
+      "sha256": "759599628bdac549514acd184177c6884fcc7e1e7d6d047e59ea0ddf7b5733f4",
+      "visible_source_chair_pixels": 7401
+    },
+    {
+      "phase": "initial",
+      "lateral_m": 0.15,
+      "path": "initial/3.npz",
+      "sha256": "23f42ade58c0c89effc5b28477e7ed9eb05ac9d7ac31ed8b4d405e4712a657e7",
+      "visible_source_chair_pixels": 8590
+    },
+    {
+      "phase": "initial",
+      "lateral_m": 0.3,
+      "path": "initial/4.npz",
+      "sha256": "2ccfbfab54a2a50fae484d58fb839aa6de36edbfdb29746254d9111b4ab48e04",
+      "visible_source_chair_pixels": 9369
+    },
+    {
+      "phase": "unchanged",
+      "lateral_m": -0.08,
+      "path": "unchanged/0.npz",
+      "sha256": "ef23e8d8fab999c9647387d5c5ccf63437b4d1f75fe664decfe0d49dd615d692",
+      "visible_source_chair_pixels": 6516
+    },
+    {
+      "phase": "removed",
+      "lateral_m": -0.08,
+      "path": "removed/0.npz",
+      "sha256": "7817399b3a8cb4f6c7b734aafecae38d1668c8d9bce9b55a164a9d47d6cfec6a",
+      "visible_source_chair_pixels": 6516
+    },
+    {
+      "phase": "unchanged",
+      "lateral_m": 0.08,
+      "path": "unchanged/1.npz",
+      "sha256": "b80ace4032b59daa546cfa9fbb669b309d9919d272f89577d72b4d48d024d831",
+      "visible_source_chair_pixels": 8170
+    },
+    {
+      "phase": "removed",
+      "lateral_m": 0.08,
+      "path": "removed/1.npz",
+      "sha256": "942871ea5ff9c2a8545b85014dac56fc80cb88c810373d13040824ead6280948",
+      "visible_source_chair_pixels": 8170
+    }
+  ]
+}

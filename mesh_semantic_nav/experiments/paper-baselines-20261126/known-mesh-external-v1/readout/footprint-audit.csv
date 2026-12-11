@@ -1,0 +1,9 @@
+dataset,method,endpoints,median_horizontal_footprint_m,further_than_75cm,successes_when_further
+hssd,ok_robot,1225,0.4,205,57
+hssd,bim_view,1225,1.3612953390061984,1130,210
+hssd,mapg_near,1225,0.3259601202601325,141,31
+hssd,dual_view,1099,1.8045082432618589,1001,190
+mp3d,ok_robot,2195,0.4038873605350878,384,132
+mp3d,bim_view,2195,1.5542281042369552,1957,518
+mp3d,mapg_near,2195,0.3535533905932738,267,62
+mp3d,dual_view,2066,2.281720841820927,1926,338

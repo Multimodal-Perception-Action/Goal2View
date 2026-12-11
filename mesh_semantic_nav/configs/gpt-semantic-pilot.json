@@ -1,0 +1,22 @@
+{
+  "model": "gpt-5-2025-08-07",
+  "reasoning_effort": "minimal",
+  "key_env": "OPENAI_API_KEY",
+  "base_env": "OPENAI_BASE_URL",
+  "base_url": "https://api.openai.com/v1",
+  "context_limit": 128000,
+  "timeout_s": 90,
+  "max_transport_attempts": 3,
+  "https_proxy": "http://127.0.0.1:18796",
+  "budget_usd": null,
+  "budget_authorization": "User removed the previous USD 5 task ceiling on 2026-11-13; preserve historical ledger",
+  "rates": {
+    "confirmed": true,
+    "input_per_million": 1.25,
+    "output_per_million": 10.0,
+    "cached_input_per_million": 0.125,
+    "source": "https://developers.openai.com/api/docs/models/gpt-5",
+    "verified_date": "2026-11-13",
+    "billing_assumption": "Conservative estimate before input-cache discounts; actual provider invoice may differ"
+  }
+}

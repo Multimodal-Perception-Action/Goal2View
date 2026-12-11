@@ -1,0 +1,16 @@
+{
+  "configurations": 6195,
+  "critical": [],
+  "revision": "4369cb9876214c7fbebcf552eb532380e4d287e4",
+  "unpublished_manipulation_receptacles": [
+    {
+      "configuration": "objects/4/48cd53138fee8b9608e3bf5bd30ee5c52946c00a.object_config.json",
+      "key": [
+        "user_defined",
+        "receptacle_mesh_48cd53138fee8b9608e3bf5bd30ee5c52946c00a",
+        "mesh_filepath"
+      ],
+      "target": "objects/4/48cd53138fee8b9608e3bf5bd30ee5c52946c00a.filteredSupportSurface.glb"
+    }
+  ]
+}

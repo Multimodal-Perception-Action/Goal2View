@@ -1,0 +1,23 @@
+{
+  "episodes": 1248,
+  "scenes": 42,
+  "categories": [
+    "bed",
+    "chair",
+    "couch",
+    "potted_plant",
+    "toilet",
+    "tv"
+  ],
+  "smoke_scenes": [
+    "102816036",
+    "106879080_174887211"
+  ],
+  "smoke_count": 12,
+  "source_zip_sha256": "44d6815b5450e773ebeba4a64104f5005cd695bc4269ad9d9918d656f7cf2324",
+  "files_sha256": {
+    "policy-inputs.jsonl": "f55df47fe0bf590b673b994499f6a252d1e43d0504411401b08fb2afca31e033",
+    "scorer-locations.jsonl": "a371583f785e3aa1ccc160ebd7d1e51270c4898035b4ee5711dbcdc77f8addbb",
+    "smoke-ids.txt": "64ba8ce7a853329a2057aea2ad166bde4a1d88ffaeffd91fe407d72f87e77f10"
+  }
+}

@@ -1,0 +1,13 @@
+scene,method,paired,expected,dual_only,other_only,both_success,both_fail,delta_spl
+2azQ1b91cZZ,hovsg-matched,6,6,0,2,3,1,-0.2241791741773247
+QUCTc6BB5sX,hovsg-matched,6,6,1,0,3,2,0.22694101318459284
+2azQ1b91cZZ,habitat-detour,6,6,0,1,3,2,-0.10242667268400028
+QUCTc6BB5sX,habitat-detour,6,6,0,0,4,2,-0.005077809636049128
+2azQ1b91cZZ,clio,6,6,3,0,0,3,0.3857936232366647
+QUCTc6BB5sX,clio,0,6,0,0,0,0,
+2azQ1b91cZZ,vlmaps,6,6,3,1,0,2,0.3647153529139408
+QUCTc6BB5sX,vlmaps,6,6,4,0,0,2,0.5974029716916655
+2azQ1b91cZZ,conceptgraphs,6,6,3,0,0,3,0.3857936232366647
+QUCTc6BB5sX,conceptgraphs,6,6,4,0,0,2,0.5974029716916655
+2azQ1b91cZZ,ovsg,6,6,3,0,0,3,0.3857936232366647
+QUCTc6BB5sX,ovsg,6,6,4,0,0,2,0.5974029716916655

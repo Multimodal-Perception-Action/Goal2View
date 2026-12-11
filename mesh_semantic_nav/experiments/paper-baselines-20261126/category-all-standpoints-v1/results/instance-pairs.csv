@@ -1,0 +1,11 @@
+dataset,other,n,multi_reachable_instances,both_planned_in_multi,first_planned_instance_differs,ours_only_in_diff,other_only_in_diff
+hssd,mapg,1248,880,880,611,21,31
+hssd,ok_robot,1248,880,880,587,19,33
+hssd,bim,1248,880,880,609,17,34
+hssd,mt_eqa_224,1248,880,880,607,20,33
+hssd,partnr_shared,1248,880,868,97,0,7
+mp3d,mapg,2195,2079,2076,1812,79,159
+mp3d,ok_robot,2195,2079,2076,1695,104,146
+mp3d,bim,2195,2079,2076,1784,147,142
+mp3d,mt_eqa_224,2195,2079,2076,1785,54,152
+mp3d,partnr_shared,2195,2079,2076,385,4,31

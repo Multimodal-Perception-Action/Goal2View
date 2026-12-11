@@ -1,0 +1,106 @@
+[
+  {
+    "method": "original",
+    "n": 1248,
+    "hits": 838,
+    "sr": 0.6714743589743589,
+    "n_spl": 1217,
+    "spl": 0.5452354039494182,
+    "spl_sum": 663.5514866064419,
+    "recovered": 0,
+    "lost": 0,
+    "common_success": 838,
+    "common_mean_length_diff_m": 0.0,
+    "confirmed_stops": 0,
+    "vetoed": 0,
+    "turned": 0,
+    "fallback": 0,
+    "successful_unconfirmed_stops": null,
+    "sr_delta_ci": [
+      0.0,
+      0.0
+    ],
+    "spl_delta_ci": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "method": "select",
+    "n": 1248,
+    "hits": 1074,
+    "sr": 0.8605769230769231,
+    "n_spl": 1217,
+    "spl": 0.6931216512564962,
+    "spl_sum": 843.5290495791553,
+    "recovered": 237,
+    "lost": 1,
+    "common_success": 837,
+    "common_mean_length_diff_m": -0.028998445915314173,
+    "confirmed_stops": 0,
+    "vetoed": 0,
+    "turned": 0,
+    "fallback": 115,
+    "successful_unconfirmed_stops": null,
+    "sr_delta_ci": [
+      0.14639755627009646,
+      0.23434991974317818
+    ],
+    "spl_delta_ci": [
+      0.11294625545213985,
+      0.18554496380934066
+    ]
+  },
+  {
+    "method": "stop",
+    "n": 1248,
+    "hits": 1076,
+    "sr": 0.8621794871794872,
+    "n_spl": 1217,
+    "spl": 0.5973971082484063,
+    "spl_sum": 727.0322807383108,
+    "recovered": 252,
+    "lost": 14,
+    "common_success": 824,
+    "common_mean_length_diff_m": 0.8948409809613401,
+    "confirmed_stops": 1096,
+    "vetoed": 624,
+    "turned": 487,
+    "fallback": 0,
+    "successful_unconfirmed_stops": 6,
+    "sr_delta_ci": [
+      0.14433543430253956,
+      0.2403233585727621
+    ],
+    "spl_delta_ci": [
+      0.02022096729946246,
+      0.0856987369532022
+    ]
+  },
+  {
+    "method": "both",
+    "n": 1248,
+    "hits": 1088,
+    "sr": 0.8717948717948718,
+    "n_spl": 1217,
+    "spl": 0.6563909414423207,
+    "spl_sum": 798.827775735304,
+    "recovered": 267,
+    "lost": 17,
+    "common_success": 821,
+    "common_mean_length_diff_m": 0.5066927622472833,
+    "confirmed_stops": 1109,
+    "vetoed": 353,
+    "turned": 450,
+    "fallback": 0,
+    "successful_unconfirmed_stops": 2,
+    "sr_delta_ci": [
+      0.15286624203821655,
+      0.2504012841091493
+    ],
+    "spl_delta_ci": [
+      0.07278750317797333,
+      0.15155112723350297
+    ]
+  }
+]

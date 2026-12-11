@@ -1,0 +1,151 @@
+{
+  "method": "HSSD Mesh-instance oracle, sparse RGB-D/CLIP, upstream Clio-batch, shared DualMap controller",
+  "scores": {
+    "n": 12,
+    "hits": 1,
+    "first_action_stop": 10,
+    "episodes_with_movement": 2,
+    "sr": 0.08333333333333333,
+    "spl": 0.050036478285578494
+  },
+  "by_scene": {
+    "102816036": {
+      "n": 6,
+      "hits": 0,
+      "first_action_stop": 6,
+      "episodes_with_movement": 0,
+      "sr": 0.0,
+      "spl": 0.0
+    },
+    "106879080_174887211": {
+      "n": 6,
+      "hits": 1,
+      "first_action_stop": 4,
+      "episodes_with_movement": 2,
+      "sr": 0.16666666666666666,
+      "spl": 0.10007295657115699
+    }
+  },
+  "tested_episodes": [
+    {
+      "key": "102816036/24",
+      "category": "bed",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 10.50444221496582
+    },
+    {
+      "key": "102816036/9",
+      "category": "chair",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 8.065221786499023
+    },
+    {
+      "key": "102816036/3",
+      "category": "couch",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 4.299933910369873
+    },
+    {
+      "key": "102816036/18",
+      "category": "potted_plant",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 2.598479747772217
+    },
+    {
+      "key": "102816036/25",
+      "category": "toilet",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 3.959320545196533
+    },
+    {
+      "key": "102816036/13",
+      "category": "tv",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 8.641290664672852
+    },
+    {
+      "key": "106879080_174887211/24",
+      "category": "bed",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 2.1574206352233887
+    },
+    {
+      "key": "106879080_174887211/19",
+      "category": "chair",
+      "success": 1.0,
+      "spl": 0.6004377394269419,
+      "steps": 90,
+      "stop_reason": "at_standable_semantic_region",
+      "length_m": 13.515249028801918,
+      "final_geodesic": 0.028733089566230774
+    },
+    {
+      "key": "106879080_174887211/9",
+      "category": "couch",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 1.4350038766860962
+    },
+    {
+      "key": "106879080_174887211/0",
+      "category": "potted_plant",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 105,
+      "stop_reason": "at_standable_semantic_region",
+      "length_m": 16.515247151255608,
+      "final_geodesic": 0.7732946872711182
+    },
+    {
+      "key": "106879080_174887211/28",
+      "category": "toilet",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 8.489177703857422
+    },
+    {
+      "key": "106879080_174887211/11",
+      "category": "tv",
+      "success": 0.0,
+      "spl": 0.0,
+      "steps": 1,
+      "stop_reason": "no_same_floor_plan",
+      "length_m": 0.0,
+      "final_geodesic": 4.935906410217285
+    }
+  ]
+}

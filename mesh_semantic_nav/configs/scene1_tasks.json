@@ -1,0 +1,1254 @@
+{
+  "schema": 1,
+  "source_scene": "scene1_frame220",
+  "task_counts": {
+    "coordinate": 24,
+    "positive_language": 36,
+    "negative_language": 6
+  },
+  "status": "fixed_specifications_not_yet_physical_feasibility_certified",
+  "tasks": [
+    {
+      "id": "coordinate_00",
+      "class": "static_coordinate",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        -1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_01",
+      "class": "static_coordinate",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        0.0,
+        -1.8
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_02",
+      "class": "static_coordinate",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_03",
+      "class": "static_coordinate",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        0.5
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_04",
+      "class": "static_coordinate",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        -1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_05",
+      "class": "static_coordinate",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        0.0,
+        -1.8
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_06",
+      "class": "static_coordinate",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_07",
+      "class": "static_coordinate",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        0.5
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_08",
+      "class": "static_coordinate",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        -1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_09",
+      "class": "static_coordinate",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        0.0,
+        -1.8
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_10",
+      "class": "static_coordinate",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_11",
+      "class": "static_coordinate",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        0.5
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_12",
+      "class": "static_coordinate",
+      "start": [
+        1.5,
+        -0.6,
+        1.57,
+        0.01
+      ],
+      "goal": [
+        -1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_13",
+      "class": "static_coordinate",
+      "start": [
+        1.5,
+        -0.6,
+        1.57,
+        0.01
+      ],
+      "goal": [
+        0.0,
+        -1.8
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_14",
+      "class": "static_coordinate",
+      "start": [
+        1.5,
+        -0.6,
+        1.57,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_15",
+      "class": "static_coordinate",
+      "start": [
+        1.5,
+        -0.6,
+        1.57,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        0.5
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_16",
+      "class": "static_coordinate",
+      "start": [
+        -1.55,
+        -0.65,
+        -1.57,
+        0.01
+      ],
+      "goal": [
+        -1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_17",
+      "class": "static_coordinate",
+      "start": [
+        -1.55,
+        -0.65,
+        -1.57,
+        0.01
+      ],
+      "goal": [
+        0.0,
+        -1.8
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_18",
+      "class": "static_coordinate",
+      "start": [
+        -1.55,
+        -0.65,
+        -1.57,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_19",
+      "class": "static_coordinate",
+      "start": [
+        -1.55,
+        -0.65,
+        -1.57,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        0.5
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_20",
+      "class": "static_coordinate",
+      "start": [
+        0.1,
+        -1.6,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        -1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_21",
+      "class": "static_coordinate",
+      "start": [
+        0.1,
+        -1.6,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        0.0,
+        -1.8
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_22",
+      "class": "static_coordinate",
+      "start": [
+        0.1,
+        -1.6,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        -1.45
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "coordinate_23",
+      "class": "static_coordinate",
+      "start": [
+        0.1,
+        -1.6,
+        0.0,
+        0.01
+      ],
+      "goal": [
+        1.55,
+        0.5
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "language_00_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去茶桌附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "tea_table"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_00_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去茶桌附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "tea_table"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_00_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去茶桌附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "tea_table"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_01_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去展示柜附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "display_cabinet"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_01_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去展示柜附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "display_cabinet"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_01_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去展示柜附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "display_cabinet"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_02_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去门附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "door_leaf"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_02_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去门附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "door_leaf"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_02_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去门附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "door_leaf"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_03_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去第一把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_1"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_03_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第一把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_1"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_03_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第一把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_1"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_04_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去第二把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_2"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_04_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第二把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_2"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_04_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第二把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_2"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_05_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去第三把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_3"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_05_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第三把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_3"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_05_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第三把客椅附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "guest_chair_3"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_06_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去垃圾桶附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "waste_bin"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_06_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去垃圾桶附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "waste_bin"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_06_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去垃圾桶附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "waste_bin"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_07_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去水桶附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "water_container"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_07_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去水桶附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "water_container"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_07_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去水桶附近",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "near",
+          "anchors": [
+            "water_container"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_08_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去世界坐标正X方向的茶桌一侧",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "front",
+          "anchors": [
+            "tea_table"
+          ],
+          "frame": "world"
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_08_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去世界坐标正X方向的茶桌一侧",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "front",
+          "anchors": [
+            "tea_table"
+          ],
+          "frame": "world"
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_08_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去世界坐标正X方向的茶桌一侧",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "front",
+          "anchors": [
+            "tea_table"
+          ],
+          "frame": "world"
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_09_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去世界坐标负Y方向的茶桌一侧",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "right",
+          "anchors": [
+            "tea_table"
+          ],
+          "frame": "world"
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_09_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去世界坐标负Y方向的茶桌一侧",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "right",
+          "anchors": [
+            "tea_table"
+          ],
+          "frame": "world"
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_09_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去世界坐标负Y方向的茶桌一侧",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "right",
+          "anchors": [
+            "tea_table"
+          ],
+          "frame": "world"
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_10_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去茶桌靠门的一端",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "end_near",
+          "anchors": [
+            "tea_table",
+            "door_leaf"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_10_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去茶桌靠门的一端",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "end_near",
+          "anchors": [
+            "tea_table",
+            "door_leaf"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_10_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去茶桌靠门的一端",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "end_near",
+          "anchors": [
+            "tea_table",
+            "door_leaf"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_11_0",
+      "class": "static_language",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "instruction": "去第一把客椅和展示柜之间",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "between",
+          "anchors": [
+            "guest_chair_1",
+            "display_cabinet"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_11_1",
+      "class": "static_language",
+      "start": [
+        1.55,
+        -1.55,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第一把客椅和展示柜之间",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "between",
+          "anchors": [
+            "guest_chair_1",
+            "display_cabinet"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "language_11_2",
+      "class": "static_language",
+      "start": [
+        1.65,
+        0.65,
+        3.14159265,
+        0.01
+      ],
+      "instruction": "去第一把客椅和展示柜之间",
+      "gold_intent": {
+        "status": "resolved",
+        "expression": {
+          "op": "between",
+          "anchors": [
+            "guest_chair_1",
+            "display_cabinet"
+          ]
+        }
+      },
+      "feasibility_verified": false,
+      "region_annotation_status": "requires_independent_region_annotation"
+    },
+    {
+      "id": "negative_0",
+      "class": "negative_language",
+      "instruction": "去二楼前台附近",
+      "expected": "entity_not_found",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "negative_1",
+      "class": "negative_language",
+      "instruction": "去电梯口",
+      "expected": "entity_not_found",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "negative_2",
+      "class": "negative_language",
+      "instruction": "去椅子附近",
+      "expected": "needs_clarification",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "negative_3",
+      "class": "negative_language",
+      "instruction": "去茶桌前面",
+      "expected": "needs_clarification",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "negative_4",
+      "class": "negative_language",
+      "instruction": "去咖啡机附近",
+      "expected": "entity_not_found",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "feasibility_verified": false
+    },
+    {
+      "id": "negative_5",
+      "class": "negative_language",
+      "instruction": "去它旁边",
+      "expected": "needs_clarification",
+      "start": [
+        -1.65,
+        -1.55,
+        0.0,
+        0.01
+      ],
+      "feasibility_verified": false
+    }
+  ]
+}

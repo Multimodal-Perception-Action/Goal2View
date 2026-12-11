@@ -1,0 +1,35 @@
+{
+  "pdf_sha256": "533b33ecbce915360d08761c2175fedbad6a6098a14c75a5ce65eec1e497b9f5",
+  "font_family": "Times New Roman",
+  "font_verified": "times.ttf",
+  "width_inches": 3.4869240348692405,
+  "width_mm": 88.56787048567871,
+  "height_inches": 2.85,
+  "labels_pt": {
+    "method": 8.2,
+    "axis": 8.5,
+    "ticks": 7.5
+  },
+  "layout": "Two metrics share method labels and dataset legend; no title or endpoint value labels.",
+  "palette": {
+    "HSSD": "#4472C4",
+    "MP3D": "#ED7D31"
+  },
+  "encoding": "Open circle = independent baseline; arrowhead = combined with Goal2View. Coordinates are the actual scores.",
+  "cohorts": "Original HSSD and MP3D validation cohorts; not the additional 135 tasks.",
+  "denominators": {
+    "HSSD": {
+      "SR": 1248,
+      "SPL": 1217
+    },
+    "MP3D": {
+      "SR": 2195,
+      "SPL": 2195
+    }
+  },
+  "transfer": "Six geometry policies retain their stance/routing backend. OVSegDT and ThreeDiff execute their native prefix until STOP intent or the frozen 48-position stall condition, then hand off to the same Goal2View pool/controller within the original 500-action budget.",
+  "sources": {
+    "full-paired-effects.json": "4b8a18c7a8bba9b8226ddbbbfa269e4ef9a1013c53c9882dff75af7756927a40",
+    "full-summary.csv": "14f7b5fbd51726b0dea16a3f2a8d7f4aced6cc0621d30806b48ced0e535f65ee"
+  }
+}

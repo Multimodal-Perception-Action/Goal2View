@@ -1,0 +1,29 @@
+{
+  "full_complete": true,
+  "unique_official_episodes": 2195,
+  "methods": 7,
+  "trajectories": 15365,
+  "frozen_sha256": "bd0df4decba2ecae422f8d8dbc71f553d54d55c60aee6cae9ae447684e4ac19c",
+  "input_alignment": {
+    "2azQ1b91cZZ": 0.9997267759562841,
+    "8194nk5LbLH": 1.0,
+    "EU6Fwq7SyZv": 1.0,
+    "QUCTc6BB5sX": 1.0,
+    "TbHJrupSAjP": 1.0,
+    "X7HyMhZNoso": 0.9995670995670995,
+    "Z6MFQCViBuw": 1.0,
+    "oLBMNvg9in8": 1.0,
+    "pLe4wQe7qrG": 1.0,
+    "x8F5xyUWy9e": 1.0,
+    "zsNo4HB9uLZ": 1.0
+  },
+  "coverage": {
+    "dual": 2195,
+    "hovsg-matched": 2195,
+    "habitat-detour": 2195,
+    "clio": 2195,
+    "vlmaps": 2195,
+    "conceptgraphs": 2195,
+    "ovsg": 2195
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "n": 1248,
+  "scenes": 42,
+  "common_spl": 1217,
+  "nonfinite": 31,
+  "results": {
+    "official": {
+      "hits": 451,
+      "SR": 0.3613782051282051,
+      "SPL": 0.13204333289927997
+    },
+    "dual": {
+      "hits": 838,
+      "SR": 0.6714743589743589,
+      "SPL": 0.5452354039494182
+    },
+    "clio": {
+      "hits": 128,
+      "SR": 0.10256410256410256,
+      "SPL": 0.0454540572816449
+    },
+    "association_off": {
+      "hits": 838,
+      "SR": 0.6714743589743589,
+      "SPL": 0.5452354039494182
+    },
+    "vlmaps": {
+      "hits": 176,
+      "SR": 0.14102564102564102,
+      "SPL": 0.07310152289603658
+    },
+    "conceptgraphs": {
+      "hits": 278,
+      "SR": 0.22275641025641027,
+      "SPL": 0.08415910943876345
+    },
+    "ovsg": {
+      "hits": 270,
+      "SR": 0.21634615384615385,
+      "SPL": 0.08334833070892966
+    },
+    "hovsg": {
+      "hits": 849,
+      "SR": 0.6802884615384616,
+      "SPL": 0.5156882535930942
+    }
+  },
+  "paired_with_dual": {
+    "vlmaps": {
+      "both": 134,
+      "dual_only": 704,
+      "external_only": 42,
+      "neither": 368
+    },
+    "conceptgraphs": {
+      "both": 201,
+      "dual_only": 637,
+      "external_only": 77,
+      "neither": 333
+    },
+    "ovsg": {
+      "both": 196,
+      "dual_only": 642,
+      "external_only": 74,
+      "neither": 336
+    },
+    "hovsg": {
+      "both": 808,
+      "dual_only": 30,
+      "external_only": 41,
+      "neither": 369
+    }
+  },
+  "concept_ovsg_pairs": {
+    "concept_0_ovsg_0": 969,
+    "concept_0_ovsg_1": 1,
+    "concept_1_ovsg_0": 9,
+    "concept_1_ovsg_1": 269
+  },
+  "raw_baseline_register_sha256": "990bc09668f16e66e0f7254e36e63959809bd4c86f14d5b6931a7633ab200227"
+}

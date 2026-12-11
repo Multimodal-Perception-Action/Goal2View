@@ -1,0 +1,65 @@
+{
+  "scene": "X7HyMhZNoso",
+  "episode": "182",
+  "category": "table",
+  "source": "final-stop-height-v1/runs/no_stop_check",
+  "trace_sha256": "79a9a2f6ff8e446b2e4d967a2abcb81670689538b1c5d5e87ce525bfc4441411",
+  "pool_sha256": "38f51852d683711a0adf5c603269bed768b99c787d050e2291a505bcbae9bc08",
+  "all_height_candidates": 2128,
+  "table_377_candidates": 744,
+  "start_height_candidates": 0,
+  "actions": 170,
+  "success": 1,
+  "spl": 0.7444919588547566,
+  "length_m": 21.320562125471174,
+  "final_distance_m": 0.0282156802713871,
+  "plans": [
+    {
+      "endpoint": [
+        -0.8525811433792114,
+        0.36399999260902405,
+        1.1775763034820557
+      ],
+      "object_id": 456,
+      "geodesic_m": 16.979854583740234,
+      "candidates_on_island": 2128
+    },
+    {
+      "endpoint": [
+        -1.1025811433792114,
+        -0.5360000133514404,
+        9.677576065063477
+      ],
+      "object_id": 377,
+      "geodesic_m": 18.27599334716797,
+      "candidates_on_island": 1473
+    },
+    {
+      "endpoint": [
+        -1.2525811195373535,
+        -0.5360000133514404,
+        10.077576637268066
+      ],
+      "object_id": 377,
+      "geodesic_m": 0.34363067150115967,
+      "candidates_on_island": 2097
+    }
+  ],
+  "events": [
+    {
+      "kind": "view_switch",
+      "old_id": 456,
+      "new_id": 377,
+      "old_q": 0.0,
+      "new_q": 0.29147982597351074,
+      "extra_m": 1.2961387634277344
+    },
+    {
+      "kind": "replace_stand",
+      "attempt": 1,
+      "oid": 377
+    }
+  ],
+  "figure": "figures/goal2view-overview.pdf",
+  "figure_sha256": "1c326ebc058ded61e4e99c87bc9169c125fdb46d01895ddf4f8aea9d0a29f877"
+}

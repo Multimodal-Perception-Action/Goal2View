@@ -1,0 +1,76 @@
+{
+  "expected": 1248,
+  "scenes": 42,
+  "complete": true,
+  "methods": {
+    "official": {
+      "actual": 1248,
+      "pending": 0,
+      "successes": 451,
+      "SR": 0.3613782051282051,
+      "SPL_defined": 0.13204333289927997,
+      "SPL_denominator": 1217,
+      "undefined_SPL": 31
+    },
+    "dual": {
+      "actual": 1248,
+      "pending": 0,
+      "successes": 838,
+      "SR": 0.6714743589743589,
+      "SPL_defined": 0.5452354039494182,
+      "SPL_denominator": 1217,
+      "undefined_SPL": 31
+    },
+    "clio": {
+      "actual": 1248,
+      "pending": 0,
+      "successes": 128,
+      "SR": 0.10256410256410256,
+      "SPL_defined": 0.0454540572816449,
+      "SPL_denominator": 1217,
+      "undefined_SPL": 31
+    },
+    "association_off": {
+      "actual": 1248,
+      "pending": 0,
+      "successes": 838,
+      "SR": 0.6714743589743589,
+      "SPL_defined": 0.5452354039494182,
+      "SPL_denominator": 1217,
+      "undefined_SPL": 31
+    }
+  },
+  "association": {
+    "paired": 1248,
+    "same_actions": 1248,
+    "same_poses": 1248,
+    "on_only": 0,
+    "off_only": 0,
+    "differing_SPL": 0
+  },
+  "common_SPL_count": 1217,
+  "common_SPL": {
+    "official": 0.13204333289927997,
+    "dual": 0.5452354039494182,
+    "clio": 0.0454540572816449,
+    "association_off": 0.5452354039494182
+  },
+  "dual_vs_official": {
+    "both": 342,
+    "only_dual": 496,
+    "only_comparator": 109,
+    "neither": 301
+  },
+  "dual_vs_clio": {
+    "both": 89,
+    "only_dual": 749,
+    "only_comparator": 39,
+    "neither": 371
+  },
+  "clio_coverage": {
+    "no_category": 987,
+    "dual_wins_without_clio_category": 676,
+    "dual_wins_with_clio_category": 73,
+    "first_step_stop": 1028
+  }
+}

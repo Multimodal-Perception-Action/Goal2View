@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "records": 6886,
+  "differing_double_precision_triggers": [
+    {
+      "key": "threediff_mesh_stop/hssd/104862417_172226382/28",
+      "frozen_float32": {
+        "step": 50,
+        "reason": "48_step_stall",
+        "native_intent": 3,
+        "displacement": 0.3417736887931824,
+        "radius": 0.9999999403953552
+      },
+      "reconstructed_float64": {
+        "step": 53,
+        "reason": "48_step_stall",
+        "native_intent": 2,
+        "displacement": 0.3640862471775903,
+        "radius": 0.7557618576193036
+      }
+    },
+    {
+      "key": "threediff_mesh_stop/hssd/105515211_173104185/29",
+      "frozen_float32": {
+        "step": 100,
+        "reason": "48_step_stall",
+        "native_intent": 1,
+        "displacement": 0.43325507640838623,
+        "radius": 0.6830125451087952
+      },
+      "reconstructed_float64": {
+        "step": 52,
+        "reason": "48_step_stall",
+        "native_intent": 1,
+        "displacement": 0.20798503626229933,
+        "radius": 0.9999999988208685
+      }
+    },
+    {
+      "key": "threediff_mesh_stop/mp3d/8194nk5LbLH/150",
+      "frozen_float32": {
+        "step": 98,
+        "reason": "48_step_stall",
+        "native_intent": 1,
+        "displacement": 0.25720977783203125,
+        "radius": 0.9289601445198059
+      },
+      "reconstructed_float64": {
+        "step": 53,
+        "reason": "48_step_stall",
+        "native_intent": 1,
+        "displacement": 0.372584805510123,
+        "radius": 0.9999999879194091
+      }
+    },
+    {
+      "key": "threediff_mesh_stop/mp3d/X7HyMhZNoso/37",
+      "frozen_float32": {
+        "step": 103,
+        "reason": "native_stop",
+        "native_intent": 0,
+        "displacement": 0.5245386362075806,
+        "radius": 1.1568341255187988
+      },
+      "reconstructed_float64": {
+        "step": 72,
+        "reason": "48_step_stall",
+        "native_intent": 1,
+        "displacement": 0.3573598759569094,
+        "radius": 0.9999999959732122
+      }
+    },
+    {
+      "key": "threediff_mesh_stop/mp3d/oLBMNvg9in8/184",
+      "frozen_float32": {
+        "step": 118,
+        "reason": "native_stop",
+        "native_intent": 0,
+        "displacement": 0.86906498670578,
+        "radius": 0.86906498670578
+      },
+      "reconstructed_float64": {
+        "step": 71,
+        "reason": "48_step_stall",
+        "native_intent": 2,
+        "displacement": 0.2796792700322707,
+        "radius": 0.9999999859239778
+      }
+    }
+  ],
+  "explanation": "Frozen worker uses simulator float32 positions; JSON reconstruction defaults to float64. The policy and all rollouts are unchanged. Audit arithmetic must retain simulator dtype."
+}

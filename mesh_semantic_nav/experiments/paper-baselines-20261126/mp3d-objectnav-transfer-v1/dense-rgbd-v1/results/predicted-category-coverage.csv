@@ -1,0 +1,9 @@
+﻿method,condition,episodes,with_predicted_category,total_scene_category_pairs,matched_scene_category_pairs
+vlmaps,sparse16,2195,1391,161,78
+vlmaps,dense,2195,1908,161,122
+conceptgraphs,sparse16,2195,2195,161,161
+conceptgraphs,dense,2195,2195,161,161
+ovsg,sparse16,2195,2195,161,161
+ovsg,dense,2195,2195,161,161
+clio,sparse16,2195,393,161,29
+clio,dense,2195,848,161,64

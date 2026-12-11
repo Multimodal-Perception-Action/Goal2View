@@ -1,0 +1,213 @@
+{
+  "cohorts": {
+    "partnr_shared": {
+      "n": 85,
+      "same_object": 54,
+      "same_stance": 0,
+      "first_good_loser": 33,
+      "last_good_loser": 34,
+      "first_good_winner": 83,
+      "last_good_winner": 84,
+      "swapped_loser_wins": 84,
+      "swapped_winner_still_wins": 3,
+      "ever_official_loser": 43,
+      "reason": {
+        "confirmed_visible_region": 49,
+        "step_limit": 33,
+        "no_progress": 1,
+        "no_valid_forward_motion": 2
+      },
+      "reason_x_last_good": {
+        "('confirmed_visible_region', False)": 47,
+        "('step_limit', True)": 31,
+        "('confirmed_visible_region', True)": 2,
+        "('step_limit', False)": 2,
+        "('no_progress', True)": 1,
+        "('no_valid_forward_motion', False)": 2
+      },
+      "reason_x_ever_good": {
+        "('confirmed_visible_region', False)": 40,
+        "('step_limit', True)": 31,
+        "('confirmed_visible_region', True)": 9,
+        "('step_limit', False)": 2,
+        "('no_progress', True)": 1,
+        "('no_valid_forward_motion', True)": 2
+      },
+      "bad_first_both": 2,
+      "good_first_both": 33,
+      "same": {
+        "n": 54,
+        "lock_base": 0,
+        "change_stance": 54,
+        "change_obj": 0,
+        "both": 54,
+        "isolated_stance_gain": 54,
+        "isolated_stance_loss": 0,
+        "isolated_object_gain": 0,
+        "isolated_object_loss": 0,
+        "swapped": 53
+      },
+      "different": {
+        "n": 31,
+        "lock_base": 0,
+        "change_stance": 4,
+        "change_obj": 25,
+        "both": 30,
+        "isolated_stance_gain": 4,
+        "isolated_stance_loss": 0,
+        "isolated_object_gain": 25,
+        "isolated_object_loss": 0,
+        "swapped": 31
+      },
+      "matrices": {
+        "0011": 21,
+        "0111": 4,
+        "0001": 5,
+        "0000": 1
+      },
+      "visible_stop": {
+        "n": 49,
+        "outside_planned10cm": 21,
+        "on_other_owner": 0,
+        "last_good": 2,
+        "ever_good": 9,
+        "median_miss_m": 0.5550674796104431,
+        "median_plan_to_stop_m": 0.07587368697651001,
+        "deferred_trigger": 21,
+        "deferred_recovers": 10
+      },
+      "timeout": {
+        "n": 33,
+        "ever_good": 31,
+        "zero_tail": 0,
+        "median_tail_turns": 42,
+        "median_plans": 1,
+        "median_tail_m": 2.000000643845878
+      },
+      "same_instance_first_medians": {
+        "ours_first_box_xz_m": 0.7035841941833496,
+        "partnr_first_box_xz_m": 0.3275933265686035,
+        "ours_first_center_xz_m": 1.0270076990127563,
+        "partnr_first_center_xz_m": 0.8092092275619507,
+        "ours_first_visibility": 0.4375,
+        "partnr_first_visibility": 0.42708333333333337,
+        "ours_first_path_m": 7.824128150939941,
+        "partnr_first_path_m": 8.217386245727539
+      }
+    },
+    "ours": {
+      "n": 15,
+      "same_object": 11,
+      "same_stance": 0,
+      "first_good_loser": 10,
+      "last_good_loser": 11,
+      "first_good_winner": 4,
+      "last_good_winner": 4,
+      "swapped_loser_wins": 15,
+      "swapped_winner_still_wins": 2,
+      "ever_official_loser": 3,
+      "reason": {
+        "confirmed_visible_region": 14,
+        "step_limit": 1
+      },
+      "reason_x_last_good": {
+        "('confirmed_visible_region', True)": 10,
+        "('step_limit', True)": 1,
+        "('confirmed_visible_region', False)": 4
+      },
+      "reason_x_ever_good": {
+        "('confirmed_visible_region', False)": 12,
+        "('step_limit', True)": 1,
+        "('confirmed_visible_region', True)": 2
+      },
+      "bad_first_both": 3,
+      "good_first_both": 2,
+      "same": {
+        "n": 11,
+        "lock_base": 0,
+        "change_stance": 11,
+        "change_obj": 0,
+        "both": 11,
+        "isolated_stance_gain": 11,
+        "isolated_stance_loss": 0,
+        "isolated_object_gain": 0,
+        "isolated_object_loss": 0,
+        "swapped": 11
+      },
+      "different": {
+        "n": 4,
+        "lock_base": 0,
+        "change_stance": 1,
+        "change_obj": 4,
+        "both": 4,
+        "isolated_stance_gain": 1,
+        "isolated_stance_loss": 0,
+        "isolated_object_gain": 4,
+        "isolated_object_loss": 0,
+        "swapped": 4
+      },
+      "matrices": {
+        "0111": 1,
+        "0011": 3
+      },
+      "visible_stop": {
+        "n": 14,
+        "outside_planned10cm": 14,
+        "on_other_owner": 1,
+        "last_good": 10,
+        "ever_good": 2,
+        "median_miss_m": 0.19432058930397034,
+        "median_plan_to_stop_m": 0.760540246801565,
+        "deferred_trigger": 14,
+        "deferred_recovers": 11
+      },
+      "timeout": {
+        "n": 1,
+        "ever_good": 1,
+        "zero_tail": 0,
+        "median_tail_turns": 42,
+        "median_plans": 53,
+        "median_tail_m": 2.0000000861464073
+      },
+      "same_instance_first_medians": {
+        "ours_first_box_xz_m": 0.7229791879653931,
+        "partnr_first_box_xz_m": 0.17367935180664062,
+        "ours_first_center_xz_m": 1.8895543813705444,
+        "partnr_first_center_xz_m": 1.0272094011306763,
+        "ours_first_visibility": 0.4791666666666667,
+        "partnr_first_visibility": 0.3125,
+        "ours_first_path_m": 3.4199070930480957,
+        "partnr_first_path_m": 4.379177570343018
+      }
+    }
+  },
+  "mp3d_spl": {
+    "(1, 1)": {
+      "n": 1886,
+      "spl_delta": -0.0015713009476088521,
+      "ours_m": 18253.163534128216,
+      "part_m": 17828.639589106664
+    },
+    "(0, 0)": {
+      "n": 209,
+      "spl_delta": 0.0,
+      "ours_m": 2090.0730456341917,
+      "part_m": 2028.7799106191253
+    },
+    "(0, 1)": {
+      "n": 85,
+      "spl_delta": 0.028938203044651497,
+      "ours_m": 1390.9797219970817,
+      "part_m": 980.0027962431925
+    },
+    "(1, 0)": {
+      "n": 15,
+      "spl_delta": -0.005678979892589471,
+      "ours_m": 113.90918078686612,
+      "part_m": 134.67274495851927
+    }
+  },
+  "episode_count": 100,
+  "replay_conditions": 863,
+  "source_sha256": "9fff9129e44f7f91fdf745e939ab728f6d3fca25849ad8b80fd66e4c6d471489"
+}

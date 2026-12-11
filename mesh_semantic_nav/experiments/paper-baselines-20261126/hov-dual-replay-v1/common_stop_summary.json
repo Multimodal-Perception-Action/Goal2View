@@ -1,0 +1,27 @@
+{
+  "above_10cm": {
+    "n": 550,
+    "sum_gap": 395.9715054286644,
+    "mean_gap": 0.7199481916884807,
+    "median_gap": 0.4999992698431015,
+    "dual_shorter": 396,
+    "hov_shorter": 63
+  },
+  "le_10cm": {
+    "n": 258,
+    "sum_gap": 111.01182193309069,
+    "mean_gap": 0.4302783795856228,
+    "median_gap": 0.017395496368408203,
+    "dual_shorter": 133,
+    "hov_shorter": 30
+  },
+  "within_1cm": {
+    "n": 77,
+    "sum_gap": 0.2657564729452133,
+    "mean_gap": 0.003451382765522251,
+    "median_gap": 0.0,
+    "dual_shorter": 5,
+    "hov_shorter": 3
+  },
+  "median_stop_separation_m": 0.15332911085010725
+}

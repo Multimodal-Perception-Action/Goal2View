@@ -1,0 +1,17 @@
+dataset,reference,other,common,reference_only,other_only,reference_length_m,other_length_m
+hssd,rerank_conditional,mapg,11,0,0,9.480599548100521,10.097591516323005
+hssd,rerank_conditional,ok_robot,11,0,0,9.480599548100521,9.977673882682907
+hssd,rerank_conditional,bim,11,0,0,9.480599548100521,10.65761072118476
+hssd,rerank_conditional,mt_eqa_224,11,0,0,9.480599548100521,10.519386961972277
+hssd,rerank_conditional,partnr_shared,11,0,0,9.480599548100521,10.097591516323005
+hssd,rerank_conditional,visible_shortest,11,0,0,9.480599548100521,9.253327122313317
+hssd,rerank_conditional,rerank_always,11,0,0,9.480599548100521,9.480599548100521
+hssd,rerank_conditional,rerank_margin,11,0,0,9.480599548100521,9.276054204630025
+mp3d,rerank_conditional,mapg,9,0,1,9.938258266425052,10.470172086025809
+mp3d,rerank_conditional,ok_robot,9,0,1,9.938258266425052,10.346014812845446
+mp3d,rerank_conditional,bim,8,1,0,10.922153304047885,11.308047595501481
+mp3d,rerank_conditional,mt_eqa_224,9,0,1,9.938258266425052,10.377737061497152
+mp3d,rerank_conditional,partnr_shared,9,0,1,9.938258266425052,10.470172086025809
+mp3d,rerank_conditional,visible_shortest,9,0,0,9.938258266425052,9.742480375166023
+mp3d,rerank_conditional,rerank_always,9,0,0,9.938258266425052,9.938258266425052
+mp3d,rerank_conditional,rerank_margin,9,0,0,9.938258266425052,9.79803592691113

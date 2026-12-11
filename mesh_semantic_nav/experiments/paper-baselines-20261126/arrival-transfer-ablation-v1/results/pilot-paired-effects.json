@@ -1,0 +1,314 @@
+{
+ "hssd": {
+  "mapg_vs_independent": {
+   "only_a": 4,
+   "only_b": 0,
+   "joint": 8,
+   "joint_mean_m": [
+    20.927174683039222,
+    25.406472216608144
+   ],
+   "delta_sr_pp": 33.333333333333336,
+   "delta_spl": 0.22657190077234537
+  },
+  "ok_robot_vs_independent": {
+   "only_a": 4,
+   "only_b": 0,
+   "joint": 8,
+   "joint_mean_m": [
+    17.327062344609146,
+    7.041528943258276
+   ],
+   "delta_sr_pp": 33.333333333333336,
+   "delta_spl": -0.047308748033712926
+  },
+  "bim_vs_independent": {
+   "only_a": 9,
+   "only_b": 0,
+   "joint": 3,
+   "joint_mean_m": [
+    13.595470729681177,
+    11.40701163505019
+   ],
+   "delta_sr_pp": 75.0,
+   "delta_spl": 0.2705227605140061
+  },
+  "partnr_shared_vs_independent": {
+   "only_a": 1,
+   "only_b": 0,
+   "joint": 11,
+   "joint_mean_m": [
+    9.039887595778167,
+    9.011084572006181
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.02643228368890141
+  },
+  "habitat_snap_vs_independent": {
+   "only_a": 3,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    9.57535005132238,
+    8.950467407364583
+   ],
+   "delta_sr_pp": 25.0,
+   "delta_spl": 0.1458864538615358
+  },
+  "hovsg_vs_independent": {
+   "only_a": 3,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    7.689586481671195,
+    8.454345179906957
+   ],
+   "delta_sr_pp": 25.0,
+   "delta_spl": 0.186493362282487
+  },
+  "mt_eqa_224_vs_independent": {
+   "only_a": 1,
+   "only_b": 0,
+   "joint": 11,
+   "joint_mean_m": [
+    10.514520893284608,
+    16.961875694634575
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.22253835053598373
+  },
+  "full_vs_neither": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 12,
+   "joint_mean_m": [
+    8.534156370097504,
+    8.52177786248196
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.004627408831750862
+  },
+  "full_vs_views": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 12,
+   "joint_mean_m": [
+    8.534156370097504,
+    9.188443733332766
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.04100701141383641
+  },
+  "full_vs_recovery": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 12,
+   "joint_mean_m": [
+    8.534156370097504,
+    7.867490499246696
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": -0.03637960258208555
+  },
+  "full_vs_full_reference": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 12,
+   "joint_mean_m": [
+    8.534156370097504,
+    8.534156370097504
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.0
+  },
+  "full_vs_height_only": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 12,
+   "joint_mean_m": [
+    8.534156370097504,
+    8.534156370097504
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.0
+  },
+  "views_vs_neither": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 12,
+   "joint_mean_m": [
+    9.188443733332766,
+    8.52177786248196
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": -0.03637960258208555
+  },
+  "recovery_vs_neither": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 12,
+   "joint_mean_m": [
+    7.867490499246696,
+    8.52177786248196
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.04100701141383641
+  }
+ },
+ "mp3d": {
+  "mapg_vs_independent": {
+   "only_a": 2,
+   "only_b": 1,
+   "joint": 8,
+   "joint_mean_m": [
+    13.311734969123666,
+    16.085523785184474
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.16030157545671414
+  },
+  "ok_robot_vs_independent": {
+   "only_a": 2,
+   "only_b": 1,
+   "joint": 8,
+   "joint_mean_m": [
+    25.523798954965212,
+    9.276945032779448
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": -0.1960252093262038
+  },
+  "bim_vs_independent": {
+   "only_a": 8,
+   "only_b": 0,
+   "joint": 1,
+   "joint_mean_m": [
+    22.818259916588325,
+    18.323669828264528
+   ],
+   "delta_sr_pp": 66.66666666666667,
+   "delta_spl": 0.348318199246411
+  },
+  "partnr_shared_vs_independent": {
+   "only_a": 2,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    11.051482575328508,
+    10.556680945744667
+   ],
+   "delta_sr_pp": 16.666666666666668,
+   "delta_spl": 0.09151969802600711
+  },
+  "habitat_snap_vs_independent": {
+   "only_a": 2,
+   "only_b": 1,
+   "joint": 8,
+   "joint_mean_m": [
+    10.136417798396835,
+    9.793861988063833
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.05446257875114965
+  },
+  "hovsg_vs_independent": {
+   "only_a": 4,
+   "only_b": 0,
+   "joint": 6,
+   "joint_mean_m": [
+    10.0615765676763,
+    10.229531104148707
+   ],
+   "delta_sr_pp": 33.333333333333336,
+   "delta_spl": 0.2876125558193388
+  },
+  "mt_eqa_224_vs_independent": {
+   "only_a": 1,
+   "only_b": 1,
+   "joint": 10,
+   "joint_mean_m": [
+    14.179622916298621,
+    15.34421727485198
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.04495959475057324
+  },
+  "full_vs_neither": {
+   "only_a": 1,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    10.244352148165719,
+    9.881936660704639
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.030270058123281086
+  },
+  "full_vs_views": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 10,
+   "joint_mean_m": [
+    10.583964353169678,
+    10.583964353169678
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.0
+  },
+  "full_vs_recovery": {
+   "only_a": 1,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    10.244352148165719,
+    9.881936660704639
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.030270058123281086
+  },
+  "full_vs_full_reference": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 10,
+   "joint_mean_m": [
+    10.583964353169678,
+    10.583964353169678
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.0
+  },
+  "full_vs_height_only": {
+   "only_a": 1,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    10.244352148165719,
+    11.012192836154613
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.09843790666358554
+  },
+  "views_vs_neither": {
+   "only_a": 1,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    10.244352148165719,
+    9.881936660704639
+   ],
+   "delta_sr_pp": 8.333333333333334,
+   "delta_spl": 0.030270058123281086
+  },
+  "recovery_vs_neither": {
+   "only_a": 0,
+   "only_b": 0,
+   "joint": 9,
+   "joint_mean_m": [
+    9.881936660704639,
+    9.881936660704639
+   ],
+   "delta_sr_pp": 0.0,
+   "delta_spl": 0.0
+  }
+ }
+}

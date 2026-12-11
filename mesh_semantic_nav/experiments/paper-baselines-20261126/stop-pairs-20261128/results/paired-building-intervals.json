@@ -1,0 +1,74 @@
+[
+  {
+    "protocol": "capped",
+    "dataset": "hssd",
+    "source": "dual",
+    "buildings": 42,
+    "sr_change_pp": -0.16025641025641027,
+    "low_pp": -0.4012841091492777,
+    "high_pp": 0.0
+  },
+  {
+    "protocol": "capped",
+    "dataset": "hssd",
+    "source": "habitat",
+    "buildings": 42,
+    "sr_change_pp": -6.891025641025641,
+    "low_pp": -8.842443729903536,
+    "high_pp": -5.04
+  },
+  {
+    "protocol": "capped",
+    "dataset": "mp3d",
+    "source": "dual",
+    "buildings": 11,
+    "sr_change_pp": -0.18223234624145787,
+    "low_pp": -0.40834845735027225,
+    "high_pp": 0.0
+  },
+  {
+    "protocol": "capped",
+    "dataset": "mp3d",
+    "source": "habitat",
+    "buildings": 11,
+    "sr_change_pp": -6.514806378132119,
+    "low_pp": -8.854404381560931,
+    "high_pp": -4.415111515703232
+  },
+  {
+    "protocol": "grid",
+    "dataset": "hssd",
+    "source": "basic",
+    "buildings": 42,
+    "sr_change_pp": 19.07051282051282,
+    "low_pp": 14.536741214057509,
+    "high_pp": 24.15730337078652
+  },
+  {
+    "protocol": "grid",
+    "dataset": "hssd",
+    "source": "visible",
+    "buildings": 42,
+    "sr_change_pp": 1.1217948717948718,
+    "low_pp": -0.23961661341853036,
+    "high_pp": 2.4761373801916915
+  },
+  {
+    "protocol": "holdout_grid",
+    "dataset": "hssd",
+    "source": "basic",
+    "buildings": 2,
+    "sr_change_pp": 31.818181818181817,
+    "low_pp": 16.666666666666668,
+    "high_pp": 50.0
+  },
+  {
+    "protocol": "holdout_grid",
+    "dataset": "hssd",
+    "source": "visible",
+    "buildings": 2,
+    "sr_change_pp": 0.0,
+    "low_pp": 0.0,
+    "high_pp": 0.0
+  }
+]

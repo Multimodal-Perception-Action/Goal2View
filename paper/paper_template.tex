@@ -1,0 +1,251 @@
+\documentclass[conference]{IEEEtran}
+\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[numbers]{natbib}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz}
+\usepackage[bookmarks=true,hidelinks]{hyperref}
+\hypersetup{pdftitle={Goal2View: Planning Reachable Views for Object-Goal Navigation},pdfauthor={Zejian Kang, Jingxuan Li, Zekai Chen, Boyang Shen, Mingyu Ma, Kai Zheng, Xiangru Huang}}
+
+\begin{document}
+\title{Goal2View: Planning Reachable Views for Object-Goal Navigation}
+\author{Zejian Kang, Jingxuan Li, Zekai Chen, Boyang Shen,\\Mingyu Ma, Kai Zheng, Xiangru Huang}
+\maketitle
+
+\begin{abstract}
+
+Object-goal navigation is a key capability for household robots that inspect or retrieve objects. Given a category such as ``table,'' even a robot with a map of every table must decide which one to approach and where to stop. The nearest reachable position may leave the table at the edge of the image, so the robot must weigh a better view against the extra travel it requires. We propose Goal2View, which links an instance-annotated 3D mesh to a navigation mesh to identify reachable positions across elevations from which each object is visible. For initial route planning, Goal2View considers the shortest feasible approach first. If the predicted view is poor, it seeks a better viewpoint within a detour budget. During execution, it can retry a stalled approach with finer tracking or select another stance. Geometric planners can use the module directly, and visual policies can hand over control when they signal STOP or stall. On HSSD and MP3D, Goal2View achieves the highest success rate (SR) and success weighted by path length (SPL) among nine independent policies (92.87\% / 0.7040 on HSSD and 88.70\% / 0.7055 on MP3D) while shortening mean travel on jointly solved episodes across all 16 baseline comparisons. Pairing it with eight external policies improves SR in all 16 comparisons and SPL in 15.
+
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\section{Introduction}\label{sec:intro}
+A household robot may need to see an object to answer a question~\cite{mteqa} or approach it for a pick-and-drop task~\cite{okrobot}. Consider the instruction \emph{find a table} in a building with an instance-annotated 3D map. The map locates every table, but the robot must still choose which one to approach and where to stand.
+
+Semantic maps locate objects~\cite{vlmaps,hovsg}, and the MT-EQA expert ranks views of a designated object by overlap with the image center~\cite{mteqa}. For a category goal, a better view can require a longer route to another instance. In Fig.~\ref{fig:method}, the robot finds no feasible table stance within its starting height band, yet it can reach several stances at other elevations. From the nearest one, the table is visible but falls outside the central image window. Choosing another table brings the target into that window at the cost of 1.30\,m of additional planned travel.
+
+Goal2View therefore plans over pairs of object instances and standing positions. It links each object's surface to visible positions on the navigation mesh and keeps those reachable from the start. Preserving elevation distinguishes walkable surfaces that overlap in a floor plan.
+
+Prior to motion, the planner selects the shortest approach and checks the predicted framing. If that view is poor, it seeks the nearest qualifying alternative within the travel allowance. The same candidates remain available during execution. If an approach stalls, the robot can retry with finer tracking or exclude the failed neighborhood and replan from its current pose.
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{Dual-map stance representation:} We link each object instance to visible, reachable stances across elevations.
+\item \textbf{Bounded view selection and recovery:} Our plug-and-play module bounds extra travel for better framing and recovers from stalls.
+\item \textbf{Cross-policy evaluation:} Across HSSD and MP3D, adding Goal2View to eight baselines improves SR in all 16 comparisons and SPL in 15, with peak HSSD gains of 81.01 percentage points (pp) in SR (ThreeDiff) and 0.4287 in SPL (BIM).
+\end{itemize}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.99\textwidth]{figures/goal2view-overview.pdf}
+\caption{Planning and executing a table approach in MP3D scene \texttt{X7HyMhZNoso}, episode 182. (a, b) The start-height band contains no feasible table stance. Across reachable elevations, the two maps yield 2,128 candidates, including 744 for \texttt{table2}. (c) Prior to motion, the planner switches from \texttt{table1} (instance~456) to \texttt{table2} (instance~377) for better framing. (d) At step 160, recovery replaces the stance beside \texttt{table2}. The robot issues STOP at step 170.}\label{fig:method}
+\end{figure*}
+
+\section{Related Work}
+\noindent\textbf{Semantic exploration and zero-shot ObjectNav.} Semantic exploration couples maps with target-conditioned search~\cite{semexp}. Zero-shot navigation uses visual grounding in CoW~\cite{cow}, commonsense constraints in ESC~\cite{esc}, and language-grounded frontier values in VLFM~\cite{vlfm}. SG-Nav~\cite{sgnav} reasons over online scene graphs, while UniGoal~\cite{unigoal} matches scene and goal graphs. In contrast, we address reachable endpoint selection and recovery on an annotated mesh.
+
+\noindent\textbf{3D semantic maps.} ConceptFusion~\cite{conceptfusion} builds multimodal 3D maps and ConceptGraphs~\cite{conceptgraphs} organizes object relations. VLMaps~\cite{vlmaps} grounds language spatially, HOV-SG~\cite{hovsg} supplies a hierarchy and navigation skeleton, and BeliefMapNav~\cite{belief} models visibility during exploration. Goal2View links object surfaces to reachable observation positions.
+
+\noindent\textbf{Viewpoint and stance selection.} PARTNR~\cite{partnr} samples furniture stances, OK-Robot~\cite{okrobot} scores proximity and manipulation space, MT-EQA~\cite{mteqa} ranks framing, and MAPG~\cite{mapg} scores spatial probability. Goal2View bounds the travel cost of improved framing.
+
+\noindent\textbf{Learned visual policies.} OVSegDT~\cite{ovsegdt} combines goal text with segmentation, while ThreeDiff~\cite{floverse} predicts trajectories from floor plans and RGB-D observations. In Sec.~\ref{sec:exp}, we evaluate each with its released weights, both independently and with Goal2View taking over on STOP intent or a stall.
+
+\section{Goal2View: From Object Goals to Executable Views}\label{sec:maps}
+Given a static instance-annotated mesh, a navigation mesh, category \(c\), and pose \(s\), Goal2View constructs feasible observation stances, selects one within a travel allowance, and revises stalled approaches. These linked decisions share a stance representation \(g=(i,p)\): object instance \(i\) and 3D standing position \(p\) (Fig.~\ref{fig:method}).
+
+\subsection{Constructing the feasible observation set}
+The semantic map stores instance labels, footprints, vertical extents, and surface triangles. The NavMesh supplies standing positions and connectivity. Sampling its triangles at horizontal grid-column centers preserves overlapping floors. For instance \(i\), \(P_i\) contains positions in an exterior footprint band that pass vertical-extent and final-step approachability checks.
+
+We then test whether those positions expose the target. For \(N\) area-proportional surface samples, let \(a_{ik}(p)\) indicate that sample \(k\) is in the target-facing camera's field of view and its first ray hit belongs to \(i\), within a distance tolerance of that sample. Visible support and retained positions are
+\begin{equation}\label{eq:visible}
+\begin{aligned}
+u_i(p)&=\frac{1}{N}\sum_{k=1}^{N}a_{ik}(p),\\
+V_i&=\{p\in P_i:u_i(p)\geq\max(\tau,\alpha\max_{r\in P_i}u_i(r))\}.
+\end{aligned}
+\end{equation}
+The absolute threshold \(\tau\) filters out weakly visible views, while the relative threshold \(\alpha\) retains positions with support close to the instance maximum. Overlapping claims go to the instance \(i(p)\) with the most support. For category instances \(I_c\) and the walkable component \(C(s)\) containing the start, feasible positions and stances are
+\begin{equation}\label{eq:goalset}
+\begin{aligned}
+G(c,s)&=C(s)\cap\bigcup_{i\in I_c}V_i,\\
+\mathcal G(c,s)&=\{(i(p),p):p\in G(c,s)\}.
+\end{aligned}
+\end{equation}
+We use 5\,cm horizontal spacing and a 0.75\,m exterior band. At least four of \(N=48\) samples must be visible (\(\tau=4/48\)), with support at least \(\alpha=0.65\) of the instance maximum. Ray-hit tolerance is 7.5\,cm.
+
+\subsection{Shortest-first selection with bounded view improvement}
+A visible target can still fall near the image edge. In a target-facing \(23\times19\) ray grid, \(M_g\) marks rays that first hit the target. Window \(W\) covers the central 60\% of each axis. Stance quality and instance support are
+\begin{equation}\label{eq:framing}
+\begin{aligned}
+q(g)&=\frac{|M_g\cap W|}{|M_g\cup W|},\\
+r_i&=Q_{0.85}\{q(g):g\in\mathcal G,\ i(g)=i\},
+\end{aligned}
+\end{equation}
+where \(Q_{0.85}\) is the 85th percentile and \(\mathcal G=\mathcal G(c,s)\). The percentile limits the influence of poorly framed stances. Stances in each 12\,cm 3D cell share one score per instance and component.
+
+To measure the cost of a better view, we first find the shortest feasible approach. With geodesic distance \(d(s,p)\), Habitat's multi-goal search gives
+\begin{equation}\label{eq:shortest}
+g_0=\arg\min_{g\in\mathcal G}d(s,p(g)),\qquad d_0=d(s,p(g_0)).
+\end{equation}
+Let \(q_0=q(g_0)\), \(r_*=\max_i r_i\) be the maximum support among instances reachable in \(C(s)\), and \(\eta=\min(0.12,0.50r_*)\). Reselection is considered only when \(q_0<\eta\). Alternatives must belong to a sufficiently supported instance and improve the initial framing:
+\begin{equation}\label{eq:alternatives}
+\begin{aligned}
+\mathcal G^+&=\{g\in\mathcal G:r_{i(g)}\geq\eta,\ q(g)\geq\kappa_{i(g)}\},\\
+\kappa_i&=\max\{\min(0.16,0.67r_*),\ 1.75q_0,\ 0.45r_i\}.
+\end{aligned}
+\end{equation}
+Let \(g_+\) be the shortest-route member of \(\mathcal G^+\). We select
+\begin{equation}\label{eq:select}
+g^*=\begin{cases}
+g_+,&q_0<\eta,\ \mathcal G^+\ne\varnothing,\ d(s,p(g_+))\leq d_0+\Delta,\\
+g_0,&\text{otherwise},
+\end{cases}
+\end{equation}
+with a larger allowance when the initial instance itself has weak support (\(r_0=r_{i(g_0)}\)):
+\begin{equation}\label{eq:budget}
+\Delta=\begin{cases}
+\min(8,\,2+0.5d_0),&r_0<\min(0.075,0.35r_*),\\
+\min(4,\,1+0.32d_0),&\text{otherwise}.
+\end{cases}
+\end{equation}
+Distances are in meters. The nearest qualifying alternative replaces \(g_0\) only if the initial framing is poor and the planned detour fits the allowance.
+
+\subsection{Execution-conditioned stance recovery}
+An empty initial set ends the episode immediately. Ordinary arrival requires an eligible horizontal goal cell with a stance within 0.12\,m of the robot's elevation; meeting this condition at the start triggers an immediate STOP. If pre-motion reselection switches the target view, the robot enters precision tracking directly; otherwise, it follows the surface route.
+
+During ordinary tracking, a 48-step stall (displacement $<0.45$\,m over 48 positions, all within 1\,m of the current pose) or failure STOP triggers a precision retry if a stance is active and no replacement has been attempted. The precision follower uses an 8.5\,cm radius; upon no motion, the robot faces the target and stops within 0.25\,m in 3D and 0.13\,m vertically of the stance.
+
+If precision tracking fails or remains confined, the problem returns to endpoint selection. Let \(F_t\) contain attempted failed positions. Recovery chooses the shortest approach outside their neighborhoods:
+\begin{equation}\label{eq:recovery}
+\begin{aligned}
+\mathcal G_t&=\{g\in\mathcal G(c,s_t):\min_{f\in F_t}\|p(g)-f\|_2\geq0.42\},\\
+g_t&=\arg\min_{g\in\mathcal G_t}d(s_t,p(g)).
+\end{aligned}
+\end{equation}
+Recovery allows at most three replacement attempts using the same maps and remaining action budget. On arrival, the policy issues STOP without requiring a minimum visibility score. The base controller can also issue STOP if it cannot plan a route or make further progress.
+
+\begin{table*}[t]\centering\small
+\caption{Independent policies with 95\% building-bootstrap intervals. Bold marks the highest estimates. HSSD uses 1,248 episodes for SR and 1,217 for SPL; MP3D uses 2,195 for both. Fallback STOPs issued by some adapters after follower failure are scored.}\label{tab:independent}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+& \multicolumn{3}{c}{HSSD} & \multicolumn{3}{c}{MP3D}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Policy & Hits & SR (\%) $\uparrow$ & SPL $\uparrow$ & Hits & SR (\%) $\uparrow$ & SPL $\uparrow$\\\midrule
+BIM~\cite{bim} (Autom.~Constr.~2026) & 226 & 18.11 & 0.1276 & 573 & 26.10 & 0.1589\\
+ &  & {\footnotesize [14.85, 21.59]} & {\footnotesize [0.1041, 0.1525]} &  & {\footnotesize [17.17, 38.14]} & {\footnotesize [0.1175, 0.1994]}\\\addlinespace[1.5pt]
+HOV-SG~\cite{hovsg} (RSS~2024) & 835 & 66.91 & 0.4208 & 1,421 & 64.74 & 0.4391\\
+ &  & {\footnotesize [60.21, 73.63]} & {\footnotesize [0.3778, 0.4631]} &  & {\footnotesize [52.35, 74.91]} & {\footnotesize [0.3382, 0.5310]}\\\addlinespace[1.5pt]
+OK-Robot~\cite{okrobot} (RSS Demo~2024) & 882 & 70.67 & 0.4940 & 1,598 & 72.80 & 0.5320\\
+ &  & {\footnotesize [66.08, 75.12]} & {\footnotesize [0.4608, 0.5267]} &  & {\footnotesize [66.03, 79.45]} & {\footnotesize [0.4744, 0.5874]}\\\addlinespace[1.5pt]
+MT-EQA~\cite{mteqa} (CVPR~2019) & 947 & 75.88 & 0.4070 & 1,763 & 80.32 & 0.4088\\
+ &  & {\footnotesize [71.63, 80.02]} & {\footnotesize [0.3832, 0.4305]} &  & {\footnotesize [74.59, 85.00]} & {\footnotesize [0.3473, 0.4701]}\\\addlinespace[1.5pt]
+PARTNR~\cite{partnr} (ICLR~2025) & 1,015 & 81.33 & 0.5646 & 1,841 & 83.87 & 0.6192\\
+ &  & {\footnotesize [75.88, 86.44]} & {\footnotesize [0.5323, 0.5948]} &  & {\footnotesize [79.24, 88.49]} & {\footnotesize [0.5391, 0.6835]}\\\addlinespace[1.5pt]
+MAPG~\cite{mapg} (IROS WS~2026) & 1,019 & 81.65 & 0.4204 & 1,940 & 88.38 & 0.4295\\
+ &  & {\footnotesize [76.75, 86.39]} & {\footnotesize [0.3879, 0.4534]} &  & {\footnotesize [84.44, 92.46]} & {\footnotesize [0.3760, 0.4911]}\\\addlinespace[1.5pt]
+OVSegDT~\cite{ovsegdt} (CVPR~2026) & 730 & 58.49 & 0.2773 & 1,227 & 55.90 & 0.2683\\
+ &  & {\footnotesize [53.37, 63.71]} & {\footnotesize [0.2504, 0.3046]} &  & {\footnotesize [45.88, 64.97]} & {\footnotesize [0.2249, 0.3048]}\\\addlinespace[1.5pt]
+ThreeDiff~\cite{floverse} (CVPR~2026) & 142 & 11.38 & 0.0348 & 152 & 6.92 & 0.0211\\
+ &  & {\footnotesize [8.85, 13.94]} & {\footnotesize [0.0268, 0.0429]} &  & {\footnotesize [3.00, 13.22]} & {\footnotesize [0.0095, 0.0389]}\\\addlinespace[1.5pt]
+\textbf{Goal2View (ours)} & \textbf{1,159} & \textbf{92.87} & \textbf{0.7040} & \textbf{1,947} & \textbf{88.70} & \textbf{0.7055}\\
+ &  & {\footnotesize [88.83, 96.38]} & {\footnotesize [0.6709, 0.7334]} &  & {\footnotesize [85.77, 91.49]} & {\footnotesize [0.6676, 0.7425]}\\
+\bottomrule\end{tabular*}
+\end{table*}
+
+\section{Evaluation}\label{sec:exp}
+We evaluate Goal2View on independent navigation, additional buildings, candidate geometry, component ablations, and external-policy combinations.
+
+\subsection{Tasks, inputs, and metrics}
+We use HSSD ObjectNav validation episodes (42 synthetic scenes, six categories)~\cite{hssd} and Matterport3D (MP3D; 11 scanned scenes, 21 categories)~\cite{mp3d} in Habitat~\cite{habitat}. All policies use the same start pose, goal category, and 500-action budget for each episode. Success requires STOP strictly within 0.1\,m geodesic distance of an official goal viewpoint. Reference viewpoints and distances are evaluator-only.
+
+SR counts every episode. SPL is \(S_jd_j/\max(d_j,\ell_j)\), with success \(S_j\), initial reference distance \(d_j\), and executed length \(\ell_j\)~\cite{spl}. HSSD comprises 1,248 episodes for SR and 1,217 for SPL because 31 initial distances are nonfinite; MP3D uses 2,195 for both. We pair runs by dataset, scene, and the episode ID assigned by Habitat at load time. The 95\% percentile intervals in Table~\ref{tab:independent} use 10,000 building resamples: 41 HSSD base buildings after merging variants, and 11 MP3D buildings. Each resample aggregates episode totals using the original valid-score masks. Other paired intervals cluster by evaluation scene. These quantify sampling uncertainty, not random-seed variability.
+
+\subsection{Independent navigation on the known mesh}
+Independent policies share annotations and tasks with distinct proposal and execution rules. Six geometric adaptations use annotated meshes, eligible instances, simulator pose, and multi-height NavMesh: BIM scores inspection~\cite{bim}; HOV-SG uses skeleton proposals/routes; OK-Robot, MT-EQA, and PARTNR retain stance preferences; MAPG scores instance neighborhoods. Sampling budgets and arrival rules differ.
+
+The two learned visual policies, OVSegDT and ThreeDiff, transfer frozen released weights under shared collision geometry, starts, budget, and evaluator. OVSegDT keeps its camera and six-action policy with mesh-rendered target masks. ThreeDiff uses RGB-D, repeated start views, and a start-elevation NavMesh floor plan; its adapter maps waypoints to Habitat actions without oracle goal coordinates. It stops when a target is visible within 1\,m horizontally and from 1.5\,m below to 0.3\,m above its box, or after 15 blocked or actionless waypoint chunks.
+
+Goal2View achieves the highest SR and SPL among the independent policies (Table~\ref{tab:independent}). Against MAPG, its exclusive wins/losses are 156/16 on HSSD and 172/165 on MP3D. On MP3D, the SR gain is 0.32\,pp (95\% interval $[-3.51,\allowbreak 4.87]$), while SPL increases by 0.2760 ($[0.2201,\allowbreak 0.3283]$). Goal2View travels a shorter distance on average in all 16 comparisons on jointly solved episodes (Fig.~\ref{fig:paths}). On the 1,775 MP3D episodes solved by both Goal2View and MAPG, their mean excess path lengths are 1.66\,m and 9.32\,m, respectively.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.99\textwidth]{independent-all-methods-figure.pdf}
+\caption{Successful policies can approach different sofa instances. Routes and terminal views share the start in MP3D scene \texttt{2azQ1b91cZZ}, episode 37. Views use a common $79^\circ$ field of view at each recorded pose. Solid red lines show motion; the dashed reference route ends at a star. Squares mark STOP and crosses the action limit. Red contours outline visible annotated sofas.}\label{fig:views}
+\end{figure*}
+
+Figure~\ref{fig:views} separates instance choice from stopping behavior. Goal2View and PARTNR succeed at sofa 59 after 14.29\,m and 18.59\,m; MAPG reaches sofa 193 after 27.29\,m. MT-EQA ends 0.074\,m from an accepted viewpoint but fails to issue STOP within 500 actions.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/excess-path-length.pdf}
+\caption{Excess path length on jointly solved episodes. Each pair of bars shows mean executed path length minus mean ground-truth shortest path length on the episodes solved by both Goal2View and the corresponding independent baseline. The sample size ($n$) is given for each pair.}\label{fig:paths}\end{figure}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Frozen-policy evaluation on five additional HSSD buildings. All nine policies use the same 135 project-held-out episodes.}\label{tab:additional}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Policy & Hits & SR (\%) $\uparrow$ & SPL $\uparrow$\\\midrule
+BIM~\cite{bim} (Autom.~Constr.~2026) & 26 & 19.26 & 0.1268\\
+HOV-SG~\cite{hovsg} (RSS~2024) & 88 & 65.19 & 0.4185\\
+OK-Robot~\cite{okrobot} (RSS Demo~2024) & 87 & 64.44 & 0.4534\\
+MT-EQA~\cite{mteqa} (CVPR~2019) & 98 & 72.59 & 0.3871\\
+PARTNR~\cite{partnr} (ICLR~2025) & 104 & 77.04 & 0.5442\\
+MAPG~\cite{mapg} (IROS WS~2026) & 110 & 81.48 & 0.4440\\
+OVSegDT~\cite{ovsegdt} (CVPR~2026) & 83 & 61.48 & 0.2636\\
+ThreeDiff~\cite{floverse} (CVPR~2026) & 16 & 11.85 & 0.0398\\
+\textbf{Goal2View (ours)} & \textbf{127} & \textbf{94.07} & \textbf{0.7040}\\
+\bottomrule\end{tabular*}\end{table}
+
+\subsection{Evaluation on additional HSSD buildings}\label{sec:additional}
+Development included failure inspection in the evaluated MP3D buildings. For additional HSSD evaluation, we froze code and parameters, excluded prior-use buildings and ID variants using experiment records and runtime artifacts, and selected five HSSD training buildings by fixed hash ordering. Five episodes per available category yielded 135 tasks, fixed before evaluation without outcome-based tuning or replacement. This project-specific holdout cannot rule out pretraining or undocumented exposure during development.
+
+All nine policies completed the shared tasks and protocol. We verified geometric trajectory reproduction, learned-policy weight loading, and action replay. All initial distances are finite; both metrics use 135 episodes.
+
+Goal2View leads both metrics (Table~\ref{tab:additional}): SR exceeds MAPG by 12.59\,pp and SPL exceeds PARTNR by 0.1597. Exhaustive $5^5$ building-bootstrap draws give descriptive 95\% intervals of $[-0.69,\allowbreak 27.20]$ and $[0.0815,\allowbreak 0.2236]$, respectively. The SR interval crosses zero given only five buildings.
+
+\subsection{Candidate geometry with a common controller}
+\begin{table}[t]\centering\small\caption{Dual-map candidates improve SR and SPL with a common controller and matched proposal limits. SR is in percent.}\label{tab:cap}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{HSSD} & \multicolumn{2}{c}{MP3D}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Proposal source & SR (\%) $\uparrow$ & SPL $\uparrow$ & SR (\%) $\uparrow$ & SPL $\uparrow$\\\midrule
+Habitat unobstructed & 60.50 & 0.2963 & 55.76 & 0.2783\\
+Dual-map region & 66.91 & 0.3790 & 57.77 & 0.3615\\\bottomrule
+\end{tabular*}\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.88\columnwidth]{figures/ablation-single-column.pdf}
+\caption{Recovery and height access drive the largest gains (blue: HSSD, orange: MP3D; whiskers: scene-bootstrap 95\% CIs). Recovery is added without reselection, then reselection with recovery; both use all heights. All heights lifts the start-height band.}\label{fig:mechanisms}
+\end{figure}
+
+We replace a basic controller's proposal pool: Habitat uses unobstructed NavMesh samples with a static-mesh first-intersection adapter; Goal2View uses the multi-height regions of Sec.~\ref{sec:maps}. Both consider all eligible instances, cap proposals at 32/instance and 256/episode, preserve empty pools, and share shortest-route selection, budget, and evaluator. Full Goal2View (Table~\ref{tab:independent}) removes the cap and adds reselection and recovery.
+
+Dual-map candidates improve SPL by 0.0826 (95\% interval $[0.0540,\allowbreak 0.1122]$) on HSSD and 0.0831 ($[0.0100,\allowbreak 0.1618]$) on MP3D (Table~\ref{tab:cap}). SR gains are 6.41\,pp ($[1.85,\allowbreak 10.90]$) and 2.00\,pp ($[-11.88,\allowbreak 14.74]$), less consistent across MP3D scenes.
+
+Caps match capacity rather than realized counts or construction cost: median Habitat vs.\ dual-map counts are 53 vs.\ 64 on HSSD and 201 vs.\ 252 on MP3D. Across 571 HSSD and 734 MP3D joint successes, mean travel falls from 13.00 to 11.05\,m and 15.01 to 13.29\,m.
+
+\subsection{Reselection, recovery, and endpoint height}
+We run a factorial ablation of reselection and recovery with fixed pool, arrival rules, budget, and precision follower (Fig.~\ref{fig:mechanisms}); without reselection, the view trigger activates precision tracking toward the original endpoint.
+
+Recovery alone adds 70 successes on HSSD and 85 on MP3D, yielding the highest SPL. Reselection alone loses 2 HSSD successes and gains 38 on MP3D; with recovery, its wins/losses are 7/1 and 65/26. Combining both yields the highest SR with slightly lower SPL than recovery alone.
+
+Restricting endpoints to $\pm0.50$\,m of start height leaves routes unrestricted. Lifting this adds 6 HSSD successes; on MP3D, it restores candidates in 473 empty-pool episodes and yields 463 wins vs.\ 2 losses ($+21.00$\,pp SR, $[8.43,\allowbreak 34.29]$).
+
+\begin{figure}[t]\centering
+\includegraphics[width=.88\columnwidth]{figures/transfer-single-column.pdf}
+\caption{Goal2View combinations raise success across all eight methods (blue: HSSD, orange: MP3D; circles: independent, arrowheads: combined).}\label{fig:transfer}
+\end{figure}
+
+\subsection{Combining Goal2View with external policies}
+The six geometric adaptations retain stance scoring, nomination, or HOV-SG routing. Goal2View supplies the multi-height pool, reselection, recovery, and arrival rules, so candidates and execution change together (Fig.~\ref{fig:transfer}).
+
+OVSegDT and ThreeDiff hand off on STOP intent or a 48-step stall (Sec.~\ref{sec:maps}). Across 1,248 HSSD ThreeDiff episodes, stalls triggered 800 handoffs, STOP intent 446, and 2 had no handoff. Replayed positions are verified; Goal2View uses remaining budget without scorer distances or outcomes.
+
+Adding Goal2View raises SR in 16/16 comparisons and SPL in 15/16. On MP3D, OK-Robot gains 497 wins vs.\ 70 losses, while SPL drops from 0.5320 to 0.5196 (travel 9.68 to 15.56\,m on 1,528 joint successes).
+
+\emph{Remaining errors.} Pictures and seating account for 143 of 248 MP3D failures (63/161 picture and 42/87 seating vs.\ 433/434 chair successes). Isolating category effects requires distance, building, and geometry controls.
+
+\section{Conclusion}\label{sec:conclusion}
+Goal2View uses reachable views across elevations to plan and revise approaches after stalls. On HSSD and MP3D, it shortens mean travel on shared successes and improves SR when added to all eight external policies. These results assume known, static meshes and simulator poses. Larger building-disjoint studies, online mapping, pose uncertainty, and physical deployment remain open challenges.
+
+\clearpage
+
+\bibliographystyle{plainnat}
+
+\bibliography{references}
+
+\end{document}

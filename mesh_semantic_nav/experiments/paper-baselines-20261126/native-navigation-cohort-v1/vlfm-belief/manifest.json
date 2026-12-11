@@ -1,0 +1,112 @@
+{
+  "method": "released VLFM HabitatITMPolicyV2",
+  "author_configs": "config/experiments/vlfm_objectnav_hm3d.yaml; author README reuses for MP3D",
+  "source_commits": {
+    "VLFM": "584ed56008754fde7997d904983607def8328322",
+    "BeliefMapNav": "c9800d09c2e0f0203a0efbee976d421afade7456",
+    "depth_camera_filtering": "39d6e2f391c8b2198a67ad96f94bf6da0acd48a0",
+    "frontier_exploration": "8523aa857e4b81d15e14a506fe94a77d5f2e7d5d",
+    "GroundingDINO": "856dde20aee659246248e20734ef9ba5214f5e44"
+  },
+  "sha256": {
+    "/amax/lijingxuan/glmap-runtime/native-navigation-cohort-v1/vlfm-belief/sources/VLFM/data/pointnav_weights.pth": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2",
+    "/amax/lijingxuan/glmap-runtime/MobileSAM/weights/mobile_sam.pt": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f",
+    "/amax/lijingxuan/glmap-runtime/native-navigation-cohort-v1/vlfm-belief/weights/yolov7-e6e.pt": "b370120a414bf32b5d65fc808e5a32c8d9b3c63902d1bc41894fc9d86eccf9cb",
+    "/amax/lijingxuan/glmap-runtime/native-navigation-cohort-v1/vlfm-belief/weights/groundingdino_swint_ogc.pth": "3b3ca2563c77c69f651d7bd133e97139c186df06231157a64c507099c52bc799",
+    "/storage/users/lijingxuan/mesh-semantic-nav/experiments/paper-baselines-20261126/frozen/freeze.json": "fd39a5f4f06c9bbef739ad8ad47c51bff8c86acb553f5f65916df9ceef0cac94",
+    "/storage/users/lijingxuan/mesh-semantic-nav/experiments/paper-baselines-20261126/mp3d-objectnav-transfer-v1/frozen/freeze.json": "bd0df4decba2ecae422f8d8dbc71f553d54d55c60aee6cae9ae447684e4ac19c",
+    "/storage/users/lijingxuan/mesh-semantic-nav/experiments/paper-baselines-20261126/native-navigation-cohort-v1/vlfm-belief/native_eval.py": "40f383d9cd96ec114115fdadffefb83b112ea48719d7e16128bfb4cf5e167801",
+    "/storage/users/lijingxuan/mesh-semantic-nav/experiments/paper-baselines-20261126/native-navigation-cohort-v1/vlfm-belief/cohort.py": "e18c29fbdc1b5f12f4481bf27a9e9c612a6484f8da762f1618b5c8ebc8b65de6",
+    "/amax/lijingxuan/glmap-runtime/native-navigation-cohort-v1/vlfm-belief/weights/blip2_pretrained.pth": "f31f96e4a97ce9ac7a140ea1961b8a871822ae1cd0a23f0f1122fbefd70db9f0",
+    "/amax/lijingxuan/glmap-runtime/native-navigation-cohort-v1/vlfm-belief/weights/eva_vit_g.pth": "99d2bb36c6b52c94fe6e2e12373afb27de57ae81378c3d8c53bf0e83b0f4275f"
+  },
+  "input_audit": {
+    "mp3d": {
+      "verified_resets": 12,
+      "keys": [
+        "2azQ1b91cZZ/14",
+        "2azQ1b91cZZ/151",
+        "2azQ1b91cZZ/153",
+        "2azQ1b91cZZ/30",
+        "2azQ1b91cZZ/53",
+        "2azQ1b91cZZ/7",
+        "QUCTc6BB5sX/120",
+        "QUCTc6BB5sX/164",
+        "QUCTc6BB5sX/32",
+        "QUCTc6BB5sX/55",
+        "QUCTc6BB5sX/80",
+        "QUCTc6BB5sX/92"
+      ],
+      "sensor_dimensions": {
+        "rgb": [
+          480,
+          640,
+          3
+        ],
+        "depth": [
+          480,
+          640,
+          1
+        ],
+        "gps": [
+          2
+        ],
+        "compass": [
+          1
+        ],
+        "heading": [
+          1
+        ],
+        "objectgoal": [
+          1
+        ]
+      }
+    },
+    "hssd": {
+      "verified_resets": 12,
+      "keys": [
+        "102816036/13",
+        "102816036/18",
+        "102816036/24",
+        "102816036/25",
+        "102816036/3",
+        "102816036/9",
+        "106879080_174887211/0",
+        "106879080_174887211/11",
+        "106879080_174887211/19",
+        "106879080_174887211/24",
+        "106879080_174887211/28",
+        "106879080_174887211/9"
+      ],
+      "sensor_dimensions": {
+        "rgb": [
+          256,
+          256,
+          3
+        ],
+        "depth": [
+          256,
+          256,
+          1
+        ],
+        "gps": [
+          2
+        ],
+        "compass": [
+          1
+        ],
+        "heading": [
+          1
+        ],
+        "objectgoal": [
+          1
+        ]
+      }
+    }
+  },
+  "runtime": "Habitat 0.2.5; torch 2.5.0+cu124; official code originally specified Habitat 0.2.4/Torch 1.12.1",
+  "scorer": "Habitat original VIEW_POINTS success distance 0.1 m and STOP; 500 actions; undefined SPL kept null",
+  "read_access": "online RGB, depth, GPS, compass, heading, category only; geometry, reference views and rewards only in Habitat evaluator",
+  "belief_external_requests": 0,
+  "VQA_enabled": false
+}
